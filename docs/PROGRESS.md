@@ -4,6 +4,18 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 
 ---
 
+## 2026-11-25: Launch plan drafted (DNS access)
+
+**Phase:** planning ahead for Phase 5 (no live changes made).
+- Andre' now has DNS access. Wrote `docs/LAUNCH-PLAN.md`: bare domain → Netlify, WordPress/WooCommerce moves to
+  `shop.` on the same server, WordPress address switched first, then DNS.
+- Found in public DNS: **MX points at the bare domain**, so email would break when the A record moves. Mail needs its
+  own `mail.` record (and staff mail apps checked) before launch. No SPF record.
+- Open: is the DNS access at the host or the registrar? Who handles email? Who runs the WordPress address change?
+- Next is unchanged: Design canvas, add-to-cart test (with Andre's yes), Phase 1.
+
+---
+
 ## 2026-11-04: Agenda item added
 
 - **Client request (via Andre'): checkout must have a place for the customer's contact phone number.** Plan: WooCommerce's
