@@ -12,6 +12,11 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 - Found in public DNS: **MX points at the bare domain**, so email would break when the A record moves. Mail needs its
   own `mail.` record (and staff mail apps checked) before launch. No SPF record.
 - Open: is the DNS access at the host or the registrar? Who handles email? Who runs the WordPress address change?
+- **Decision (Andre'):** stick with the plan: native WooCommerce cart/checkout on `shop.`. A headless cart on Netlify,
+  a Netlify proxy of the cart pages, or a hosted cart (Shopify/Snipcart) were considered and rejected: each still needs
+  a WordPress address, adds risk, or replaces CCC's order system.
+- Drafted the first host ticket (prep only: `shop.` subdomain + SSL, email/MX fix, SPF/DKIM, DNS zone copy, confirm
+  launch-day help). Andre' to open it; launch-day ticket comes later with exact records and a date.
 - Next is unchanged: Design canvas, add-to-cart test (with Andre's yes), Phase 1.
 
 ---
