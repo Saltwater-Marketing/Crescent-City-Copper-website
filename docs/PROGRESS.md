@@ -4,6 +4,19 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 
 ---
 
+## 2026-11-30: Host prep done; live site found broken
+
+- Host finished the prep ticket. Checked in public DNS: MX → `mail.` (A 144.208.108.226), SPF added, DKIM in place,
+  `shop.` A record + SSL (wildcard cert, expires 2026-12-30). Staff mail settings: hltsrv1.peopleshostdedicated.com
+  (IMAP 993 / SMTP 465). Mailbox info@ forwards to an outside address.
+- For the launch-day ticket: `ftp` is a CNAME of the main domain (make it an A record to 144.208.108.226); no DMARC
+  record (optional `p=none`); `www.shop` added by cPanel (harmless).
+- **Problem found:** on 2026-11-30 both `crescentcitycopper.com` and `shop.` serve a single 15 KB static page (not
+  WordPress). Products, cart, `/wp-admin/`, `/wp-login.php`, `/wp-json/` and the sitemaps all return 404. The store
+  can't take orders. Andre' to ask the host urgently; no changes made by us.
+
+---
+
 ## 2026-11-25: Launch plan drafted (DNS access)
 
 **Phase:** planning ahead for Phase 5 (no live changes made).
