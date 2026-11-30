@@ -17,6 +17,9 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 - GoDaddy (registrar) panel showed default nameservers (ns47/48.domaincontrol.com) although the .com registry still
   listed PeoplesHost. Andre' set them back to `ns1/ns2.hlthink1.peopleshostvps.com`; registry confirmed unchanged
   (last changed 2026-06-30). DNS was never the cause of the outage.
+- **Restored** (checked 2026-11-30): home, products, categories, cart, wp-login, sitemap and Store API all 200 on the
+  main domain (Avada/WooCommerce). `shop.` home 301s to the main domain; `shop.` cart/product pages load. Launch prep
+  with the host is done; launch itself waits for Phases 1–4.
 
 ---
 
