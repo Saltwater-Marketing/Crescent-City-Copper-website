@@ -14,6 +14,9 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 - **Problem found:** on 2026-11-30 both `crescentcitycopper.com` and `shop.` serve a single 15 KB static page (not
   WordPress). Products, cart, `/wp-admin/`, `/wp-login.php`, `/wp-json/` and the sitemaps all return 404. The store
   can't take orders. Andre' to ask the host urgently; no changes made by us.
+- GoDaddy (registrar) panel showed default nameservers (ns47/48.domaincontrol.com) although the .com registry still
+  listed PeoplesHost. Andre' set them back to `ns1/ns2.hlthink1.peopleshostvps.com`; registry confirmed unchanged
+  (last changed 2026-06-30). DNS was never the cause of the outage.
 
 ---
 
