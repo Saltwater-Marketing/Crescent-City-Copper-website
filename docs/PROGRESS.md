@@ -4,6 +4,38 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 
 ---
 
+## 2026-12-01 (evening): Launch readiness check
+
+**Phase:** Phase 5 prep. Read-only checks; nothing changed on the live site, DNS or Netlify.
+
+- Andre': Netlify preview approved for launch.
+- All 212 old URLs checked on the preview: 123 load (200), 89 redirect (301), 0 broken; every redirect target loads.
+  `/cart/`, `/checkout/`, `/my-account/` go to `shop.`. PayPal IPN pass-through answers exactly as WooCommerce does.
+- **New finding (DNS, public lookup):** the bare domain, `www`, `shop.`, `mail.` and `ftp` now resolve to
+  **144.208.108.75**, not .226 as recorded on 2026-11-25/30 (likely moved when the host restored the site on 11-30).
+  TTL is already 300. The SPF record lists only .29 and .226, so if mail now sends from .75, order and contact emails
+  can land in spam. Host to confirm the permanent IP and fix SPF. LAUNCH-PLAN.md's .226 references are out of date.
+- Not built yet: Phase 3 checkout theme, Phase 4 WooCommerce → Netlify webhook. Recommended: launch with today's
+  checkout look on `shop.` (it works; phone already required) and do Phase 3 right after; set the webhook on launch day.
+
+### What's needed from the host (launch-day ticket, needs a date)
+1. Confirm .75 is the permanent server IP; update SPF to the IP mail actually sends from; DMARC `p=none` (optional).
+2. Confirm the `shop.` SSL certificate renews automatically (current one expires about 2026-12-30).
+3. Launch morning: fresh full backup; WordPress address → `https://shop.crescentcitycopper.com` + database
+   search-replace; clear caches; 301 browsing pages on `shop.` to the bare domain (cart, checkout, my-account,
+   wp-admin, wp-login, wp-json, wc-api and wp-content stay on `shop.`).
+4. DNS (host or Andre'): bare domain A → 75.2.60.5; `www` CNAME → crescent-city-copper-website.netlify.app;
+   `ftp` CNAME → A record to the server IP; `mail.`, MX, SPF/DKIM unchanged.
+5. info@ forwarder → emile@joiroofing.com (if Andre' can't do it in cPanel).
+6. Someone on call for the launch hour in case of rollback.
+
+### Still open on our side
+- Launch date. WooCommerce order email recipients → Emile (Andre', wp-admin). PayPal IPN/Auto Return email to client.
+- Launch day: Netlify domains + env (`WC_URL`/`SHOP_URL` → `shop.`, `SITE_LIVE=true`), rebuild via build hook,
+  test order + refund (Andre's yes), Search Console sitemap.
+
+---
+
 ## 2026-12-01: Preview fixed, design refresh (Flambeaux patterns), launch prep
 
 - Netlify was publishing the empty `claude/lucid-wright-72kdxi` branch. Created `main` (Andre's yes) and set it as the
