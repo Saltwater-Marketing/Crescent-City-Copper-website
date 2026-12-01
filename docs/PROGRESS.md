@@ -4,6 +4,29 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 
 ---
 
+## 2026-12-01: LAUNCHED
+
+**Phase:** Phase 5 (launch). crescentcitycopper.com now serves the Netlify site; WordPress/WooCommerce runs at
+`https://shop.crescentcitycopper.com` (host changed the WordPress address + search-replace, DNS on host-managed
+Cloudflare: `@` A 75.2.60.5, `www` CNAME crescent-city-copper-website.netlify.app, DNS only).
+- Netlify env: `WC_URL`/`SHOP_URL` = shop., `SITE_LIVE=true`. SSL issued for the bare domain.
+- Checks over HTTPS: 212 old URLs = 123 × 200 + 89 × 301, 0 broken; http → https; Add to Cart posts to the shop cart;
+  GA4 on; indexable; robots.txt + sitemap.xml live; old Yoast sitemap addresses 301 to /sitemap.xml.
+- Build hook found in the 11-30 session and saved to `.env` (NETLIFY_BUILD_HOOK, git-ignored). Deploy after each push.
+- Design changes (Andre'): copper home band + white "Shop all products" button; category banners = photo + copper band,
+  no CTA buttons; gallery band copper; card button "Shop now"; returns note removed from product page; phone bar is
+  "Talk to us" only; body text 18 px (phone) / 19 px (desktop articles); footer "Website by Saltwater Marketing".
+
+### Open
+1. **`https://www.crescentcitycopper.com` fails**: the certificate covers only the bare domain. Andre': add www as a
+   domain alias in Netlify (if missing) and renew/provision the certificate.
+2. Test Add to Cart in a browser (Andre'); optional test order + refund (Andre's yes).
+3. Submit sitemap.xml in Search Console.
+4. Host: 301 browsing pages on `shop.` to the bare domain (shop. product pages are indexable, canonical to shop.).
+5. Phase 4: WooCommerce webhook → build hook. Phase 3: checkout theme. SPF for the new server (host).
+
+---
+
 ## 2026-12-01 (evening): Launch readiness check
 
 **Phase:** Phase 5 prep. Read-only checks; nothing changed on the live site, DNS or Netlify.
