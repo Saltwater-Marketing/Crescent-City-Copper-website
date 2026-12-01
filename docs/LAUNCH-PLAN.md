@@ -26,6 +26,12 @@ WordPress's own address changes (from the bare domain to `shop.`), and the bare 
 Recommendation: keep DNS at the host and change individual records. Moving DNS to Netlify or Cloudflare adds a second
 move (every record copied) for no gain on launch day.
 
+## Before launch: SEO (Andre', 2026-12-01: "before we launch we need to handle the SEO")
+
+Not done yet. Remind Andre' before setting a launch date. Covers: titles/meta per page, the content list (rewrite / merge /
+redirect / keep with Search Console clicks), redirects for every old URL Search Console shows, sitemap submit, and the
+category noindex fix taking effect with `SITE_LIVE=true`.
+
 ## Before launch (can be done weeks ahead; nothing visible changes)
 
 1. **Create `shop.crescentcitycopper.com`**: DNS A record → `144.208.108.226`, and ask the host to add it to the

@@ -3,50 +3,41 @@ layout: base.njk
 permalink: /
 title: "Handmade Copper Awnings, Fabricated in New Orleans"
 description: "Copper awnings for windows and doors, chimney caps, cupolas, leader heads, louvers and vents, fabricated in-house in New Orleans from natural copper sheet. Call 1-877-251-5327."
-preload: /assets/img/hero-awning-brick.webp
-preloadSrcset: "/assets/img/hero-awning-brick-800.webp 800w, /assets/img/hero-awning-brick.webp 1600w"
+preload: /assets/img/hero-home-1400.webp
+preloadSrcset: "/assets/img/hero-home-900.webp 900w, /assets/img/hero-home-1400.webp 1400w, /assets/img/hero-home-2000.webp 2000w"
 ---
 {%- set fp = null -%}
 {%- for p in wp.posts %}{% if not fp %}{% for c in p.categories %}{% if c.slug == 'featured-project' or c.name == 'Featured Project' %}{% set fp = p %}{% endif %}{% endfor %}{% endif %}{% endfor -%}
 
 <section class="hero" aria-label="Banner">
-  <img src="/assets/img/hero-awning-brick.webp" srcset="/assets/img/hero-awning-brick-800.webp 800w, /assets/img/hero-awning-brick.webp 1600w" sizes="100vw" alt="Handmade copper awning with wrought iron brackets over a door on a brick building" width="1600" height="1067" fetchpriority="high">
-  <div class="hero-tags">
-    <div class="hero-tag hero-tag-1"><span>Handmade Copper Awnings</span></div>
-    <div class="hero-tag hero-tag-2"><span>Fabricated in New Orleans · Wrought iron brackets included</span></div>
+  <picture>
+    <source media="(max-width: 720px)" srcset="/assets/img/hero-home-phone.webp" width="800" height="1000">
+    <img src="/assets/img/hero-home-1400.webp" srcset="/assets/img/hero-home-900.webp 900w, /assets/img/hero-home-1400.webp 1400w, /assets/img/hero-home-2000.webp 2000w" sizes="100vw" alt="Two-story stucco and brick home with a copper bell-shaped awning over its arched front entry" width="2000" height="1336" fetchpriority="high">
+  </picture>
+  <div class="wrap hero-copy">
+    <h1>Copper awnings and architectural copper, made in New Orleans</h1>
+    <p>Awnings, chimney caps, cupolas, leader heads, louvers and vents, cut and formed from natural copper sheet in our own shop.</p>
+    <a class="btn btn-primary btn-lg" href="#catalog">See the catalog</a>
   </div>
 </section>
 
-<section class="intro-band">
-  <img class="intro-sketch" src="/assets/img/intro-awning-sketch.webp" alt="" aria-hidden="true" width="304" height="197">
-  <div class="wrap intro-row">
-    <div>
-      <h1>Crescent City Copper</h1>
-      <p>Your home for copper metal awnings for windows and doors and much more</p>
-    </div>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="/product-category/copper-awnings/">Shop copper awnings</a>
-      <a class="btn btn-outline" href="/aboutus/">Learn more</a>
-    </div>
-  </div>
-</section>
-
-<section class="catalog" aria-labelledby="catalog-h">
+<section class="catalog" id="catalog" aria-labelledby="catalog-h">
   <img class="catalog-bg" src="/assets/img/catalog-bg-storefront.webp" alt="" aria-hidden="true" loading="lazy" width="1334" height="780">
   <div class="wrap catalog-inner">
-    <h2 id="catalog-h">Catalog</h2>
+    <h2 id="catalog-h">Shop the catalog</h2>
+    <p class="catalog-sub">Standard sizes ship from our New Orleans shop. Need a size or shape that isn't listed? We build custom pieces too.</p>
     <ul class="cat-grid">
       {%- for c in catalog.categories %}
       <li><a class="cat-card" href="{{ c.path }}">
         <span class="cat-img"><img src="/assets/img/cat-{{ c.slug }}.webp" alt="" loading="lazy"></span>
         <span class="cat-name">{{ c.short }}</span>
-        <span class="btn btn-primary btn-sm">Shop now</span>
+        <span class="cat-link">Shop now →</span>
       </a></li>
       {%- if c.slug == 'copper-leader-heads-or-conductor-heads' %}
       <li><a class="cat-card" href="/copper-rain-gutters/">
         <span class="cat-img"><img src="/assets/img/cat-gutters.webp" alt="" loading="lazy" width="144" height="128"></span>
         <span class="cat-name">Gutters and Downspouts</span>
-        <span class="btn btn-primary btn-sm">Learn more</span>
+        <span class="cat-link">Learn more →</span>
       </a></li>
       {%- endif %}
       {%- endfor %}
@@ -77,13 +68,12 @@ preloadSrcset: "/assets/img/hero-awning-brick-800.webp 800w, /assets/img/hero-aw
 </section>
 
 <section class="wrap sec">
-  <h2 class="h-lg center">Photo Gallery</h2>
+  <div class="sec-head"><h2 class="h-lg">Our copper on homes and businesses</h2><a class="more-link" href="/photo-gallery/">See every photo gallery →</a></div>
   <div class="grid-3">
     <a class="photo-card" href="/product-photo-gallery/"><img src="/assets/img/sweep-awning-600.webp" alt="" loading="lazy" width="600" height="400"><span class="pc-cap"><span class="pc-name">Fine Products</span><span class="pc-more">View gallery →</span></span></a>
     <a class="photo-card" href="/home-gallery/"><img src="/assets/img/gallery-home.webp" alt="" loading="lazy" width="800" height="535"><span class="pc-cap"><span class="pc-name">Home Gallery</span><span class="pc-more">View gallery →</span></span></a>
     <a class="photo-card" href="/commercial-custom-gallery/"><img class="top" src="/assets/img/gallery-commercial.webp" alt="" loading="lazy" width="538" height="636"><span class="pc-cap"><span class="pc-name">Commercial &amp; Custom</span><span class="pc-more">View gallery →</span></span></a>
   </div>
-  <p class="center more-link"><a href="/photo-gallery/">See every photo gallery</a></p>
 </section>
 
 <section class="band-green">
