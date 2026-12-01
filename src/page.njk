@@ -70,6 +70,23 @@ eleventyComputed:
   {%- endif %}
   <article class="prose article">
     {{ pg.html | cdnImgs | safe }}
+    {%- if pg.path == '/contactinfo/' %}
+    <form class="contact-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="visually-hidden"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+      <h2>Send us a message</h2>
+      <div class="cf-row">
+        <p><label for="cf-first">First name</label><input id="cf-first" name="first-name" autocomplete="given-name"></p>
+        <p><label for="cf-last">Last name</label><input id="cf-last" name="last-name" autocomplete="family-name"></p>
+      </div>
+      <div class="cf-row">
+        <p><label for="cf-email">Email <span aria-hidden="true">*</span></label><input id="cf-email" name="email" type="email" required autocomplete="email"></p>
+        <p><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel"></p>
+      </div>
+      <p><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5"></textarea></p>
+      <button class="btn btn-primary" type="submit">Send message</button>
+    </form>
+    {%- endif %}
     {%- if pg.path == '/contactinfo/' or pg.path == '/customer-service/' or pg.hasForm %}
     <div class="contact-card">
       <h2>Reach us</h2>

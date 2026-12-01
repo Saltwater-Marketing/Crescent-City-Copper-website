@@ -466,6 +466,14 @@ html.lbx-open, html.lbx-open body { overflow: hidden; }
 .lbx-next { right: 12px; top: 50%; transform: translateY(-50%); }
 
 .prose { overflow-wrap: break-word; }
+.contact-form { background: var(--soft); border-top: 3px solid var(--copper); padding: 24px 28px 28px; margin: 28px 0; }
+.contact-form h2 { margin: 0 0 16px; }
+.contact-form p { margin: 0 0 14px; }
+.contact-form label { display: block; font-weight: 600; margin-bottom: 4px; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #B9AE9F; border-radius: 3px; font: 400 17px var(--font); color: var(--ink); background: var(--white); }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--patina); outline: 2px solid var(--patina); outline-offset: 0; }
+.cf-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+@media (max-width: 720px) { .cf-row { grid-template-columns: minmax(0, 1fr); } .contact-form { padding: 20px 16px; } }
 
 /* ---------- Type refinement (Flambeaux pattern): serif display headings, regular weight, sentence case ---------- */
 h1, h2, .h-xl, .h-lg, .h-md, .h-sm, .hero h1, .catalog h2, .cat-name, .pc-name, .c-hero h1, .p-name, .pd-title, .prose h2, .prose h3 { font-family: var(--serif); font-weight: 400; letter-spacing: 0; text-transform: none; }
