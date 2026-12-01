@@ -6,9 +6,9 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 
 ## 2026-12-01: Preview fixed, design refresh (Flambeaux patterns), launch prep
 
-- Netlify was publishing the empty  branch. Created  (Andre's yes) and set it as the
+- Netlify was publishing the empty `claude/lucid-wright-72kdxi` branch. Created `main` (Andre's yes) and set it as the
   production branch. Netlify doesn't rebuild on push yet: relink the repo or add a build hook (open item).
-- Launch safety net in :  → shop, PayPal IPN () proxied to shop.
+- Launch safety net in `netlify.toml`: `/wp-json/*` → shop, PayPal IPN (`/?wc-api=`) proxied to shop.
 - Design (Andre's feedback): real logo and favicon (fleur-de-lis) from the live site; header, mega menu, phone menu
   and footer ported from Flambeaux; Libre Caslon Text + Figtree; brick red buttons. Home: side-copy banner on the
   red-door close-up (5.jpg), catalog right under it, "Hand Made Custom Design" kept intact with the storefront photo,
