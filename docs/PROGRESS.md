@@ -4,6 +4,27 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 
 ---
 
+## 2026-12-01: Preview fixed, design refresh (Flambeaux patterns), launch prep
+
+- Netlify was publishing the empty  branch. Created  (Andre's yes) and set it as the
+  production branch. Netlify doesn't rebuild on push yet: relink the repo or add a build hook (open item).
+- Launch safety net in :  → shop, PayPal IPN () proxied to shop.
+- Design (Andre's feedback): real logo and favicon (fleur-de-lis) from the live site; header, mega menu, phone menu
+  and footer ported from Flambeaux; Libre Caslon Text + Figtree; brick red buttons. Home: side-copy banner on the
+  red-door close-up (5.jpg), catalog right under it, "Hand Made Custom Design" kept intact with the storefront photo,
+  photo cards and project grid from the live media library. Facebook as an icon.
+- Photo #6 (white stucco house) retouched (copper runoff stains removed); no longer the banner.
+- CCC uses PayPal Standard only: no domain allow-list. Client email drafted to check IPN / Auto Return settings.
+
+### What's next
+1. Andre' reviews the home page. Then Flambeaux treatment for collection and product pages.
+2. Netlify auto-deploy fix (relink or build hook).
+3. Live guest add-to-cart test (needs Andre's yes). Launch-day host ticket and date.
+4. **SEO before launch** (Andre'): titles/meta, blog trim (many thin posts; no Search Console access yet, so
+   connect GSC or judge by word count and duplicates), redirects, sitemap.
+
+---
+
 ## 2026-11-30: Host prep done; live site found broken
 
 - Host finished the prep ticket. Checked in public DNS: MX → `mail.` (A 144.208.108.226), SPF added, DKIM in place,
