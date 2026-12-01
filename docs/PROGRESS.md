@@ -39,6 +39,11 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 - Gallery: 20 gallery pages consolidated into one /photo-gallery/ (On homes, Storefronts & businesses, Up close, Shop
   photos); Fine Products dropped; every old gallery address 301s to its section (`lib/gallery-consolidation.json`).
 
+- Navy palette chosen (Andre'); home banner = full-width photo + navy headline band; home cards Residential (teal door),
+  Commercial (Iron Horse), Custom (bell awning on stucco entry).
+- Netlify build hook created by Andre'; URL kept in `.env` as NETLIFY_BUILD_HOOK (not committed). After each push to
+  main, POST to it to rebuild the preview (pushes alone weren't triggering builds).
+
 ### What's next
 1. Launch date from Andre' → launch-day host ticket. Email routing to emile@joiroofing.com: info@ forwarder (host),
    WooCommerce order email recipients (Andre'). Content pass on merge targets later (SEO tabled). Then Flambeaux treatment for collection and product pages.
