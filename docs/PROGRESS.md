@@ -31,10 +31,13 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 - To ask the host (email drafted): Cloudflare access for Andre' (or a fast turnaround on the launch DNS change), SPF for the new
   server, Netlify records set to "DNS only".
 
-### Launch, once the host confirms
-Nameservers on Cloudflare; `shop.` + SSL live on the new account. Then together: WordPress address → `shop.`,
-Cloudflare: `@` A → 75.2.60.5 and `www` CNAME → crescent-city-copper-website.netlify.app (DNS only), Netlify domain +
-env (`WC_URL`/`SHOP_URL` → `shop.`, `SITE_LIVE=true`), rebuild, checks, test order (Andre's yes), sitemap.
+### Launch plan, simplified (Andre')
+The host does everything in one go: `shop.` + SSL and mail/MX on the new account, SPF, then the WordPress address →
+`https://shop.crescentcitycopper.com` and, right after, in Cloudflare: `@` A → 75.2.60.5 and `www` CNAME →
+crescent-city-copper-website.netlify.app (both DNS only). WordPress address must change before (or with) the DNS
+change, or Add to Cart bounces. Andre': nameservers at GoDaddy → Cloudflare now; add crescentcitycopper.com + www as
+the Netlify site's domain before the host acts. When the host says done: set `WC_URL`/`SHOP_URL` → `shop.`,
+`SITE_LIVE=true`, rebuild, run checks. Add to Cart is broken from the DNS change until that rebuild (minutes).
 
 ---
 
