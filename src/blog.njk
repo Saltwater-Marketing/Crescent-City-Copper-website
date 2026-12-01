@@ -19,7 +19,7 @@ eleventyComputed:
     {%- for x in posts %}
     <li><a class="post-card" href="{{ x.path }}">
       {%- if x.shareImage %}<img class="rounded cover-32" src="{{ x.shareImage | img(600) }}" alt="" loading="{{ 'eager' if loop.index <= 3 else 'lazy' }}">{% else %}<span class="post-card-noimg" aria-hidden="true"></span>{% endif %}
-      <span class="kicker">{{ x.categories[0].name if x.categories.length else 'Blog' }} · {{ x.date | dateLong }}</span>
+      <span class="kicker">{{ x.categories[0].name if x.categories.length else 'Blog' }}</span>
       <span class="post-card-title">{{ x.title }}</span>
       {%- if x.excerpt %}<span class="post-card-ex">{{ x.excerpt | truncate(140) }}</span>{% endif %}
     </a></li>

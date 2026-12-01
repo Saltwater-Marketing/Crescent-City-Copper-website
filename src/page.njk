@@ -53,9 +53,8 @@ eleventyComputed:
 <section class="a-head">
   <div class="wrap a-head-grid{% if not pg.image %} no-img{% endif %}">
     <div>
-      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / {% if pg.path != '/resources/' %}<a href="/resources/">Learn</a> / {% endif %}<span aria-current="page">{{ pg.title }}</span></nav>
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / {% if pg.path not in ['/resources/', '/aboutus/', '/contactinfo/', '/customer-service/', '/return-policy/', '/privacy-policy/', '/thank-you/', '/send-feedback/', '/feedback/'] %}<a href="/resources/">Learn</a> / {% endif %}<span aria-current="page">{{ pg.title }}</span></nav>
       <h1 class="h-xl">{{ pg.heading or pg.title }}</h1>
-      <p class="a-meta">Crescent City Copper · Updated {{ pg.modified | dateLong }} · {{ pg.minutes }} min read</p>
     </div>
     {%- if pg.image %}<img class="a-head-img" src="{{ pg.image.src | img(900) }}" alt="{{ pg.image.alt }}">{% endif %}
   </div>

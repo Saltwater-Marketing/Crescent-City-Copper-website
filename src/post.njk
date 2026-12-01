@@ -32,7 +32,6 @@ eleventyComputed:
     {%- if po.categories.length %}<p class="kicker">{{ po.categories | join(' · ', 'name') }}</p>{% endif %}
     <h1 class="h-xl">{{ po.heading or po.title }}</h1>
     {%- if po.excerpt %}<p class="post-lead">{{ po.excerpt | truncate(220) }}</p>{% endif %}
-    <p class="a-meta">Crescent City Copper · <time datetime="{{ po.date | isoDate }}">{{ po.date | dateLong }}</time> · {{ po.minutes }} min read</p>
   </header>
   {%- if po.image and not (po.image.src in po.html) %}
   <figure class="wrap post-hero"><img src="{{ po.image.src | img(1200) }}" alt="{{ po.image.alt }}"></figure>
