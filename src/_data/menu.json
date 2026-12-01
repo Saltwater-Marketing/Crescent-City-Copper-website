@@ -47,27 +47,23 @@
       "url": "/photo-gallery/",
       "groups": [
         {
-          "title": "Photo galleries",
+          "title": "Photo gallery",
           "links": [
             {
-              "label": "All galleries",
-              "url": "/photo-gallery/"
+              "label": "On homes",
+              "url": "/photo-gallery/#homes"
             },
             {
-              "label": "Home gallery",
-              "url": "/home-gallery/"
+              "label": "Storefronts & businesses",
+              "url": "/photo-gallery/#storefronts"
             },
             {
-              "label": "Commercial & custom",
-              "url": "/commercial-custom-gallery/"
+              "label": "Up close",
+              "url": "/photo-gallery/#up-close"
             },
             {
-              "label": "Fine products",
-              "url": "/product-photo-gallery/"
-            },
-            {
-              "label": "Manufacturing process",
-              "url": "/manufacturing-process-gallery/"
+              "label": "Shop photos",
+              "url": "/photo-gallery/#shop-photos"
             }
           ]
         }

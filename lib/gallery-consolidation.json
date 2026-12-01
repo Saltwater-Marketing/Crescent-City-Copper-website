@@ -1,0 +1,26 @@
+{
+  "_note": "All gallery pages consolidated into /photo-gallery/ (Andre', 2026-12-01). Each old address 301s to its section.",
+  "redirect": {
+    "/chimney-caps-gallery/": "/photo-gallery/#up-close",
+    "/commercial-700-series-awning-gallery/": "/photo-gallery/#storefronts",
+    "/commercial-custom-gallery/": "/photo-gallery/#storefronts",
+    "/copper-awnings-gallery/": "/photo-gallery/#up-close",
+    "/cupolas-gallery/": "/photo-gallery/#up-close",
+    "/custom-boutique-awning-gallery/": "/photo-gallery/#storefronts",
+    "/custom-oversize-awning-gallery/": "/photo-gallery/#storefronts",
+    "/custom-oversize-sweep-awning-gallery/": "/photo-gallery/#storefronts",
+    "/custom-residential-patio-awnings-gallery/": "/photo-gallery/#homes",
+    "/custom-scalloped-restaurant-awning-gallery/": "/photo-gallery/#storefronts",
+    "/home-gallery/": "/photo-gallery/#homes",
+    "/louvers-gallery/": "/photo-gallery/#up-close",
+    "/manufacturing-process-gallery/": "/photo-gallery/#shop-photos",
+    "/product-photo-gallery/": "/photo-gallery/",
+    "/residential-1000-series-awning-gallery/": "/photo-gallery/#homes",
+    "/residential-150-series-awning-gallery/": "/photo-gallery/#homes",
+    "/residential-250-series-awning-gallery/": "/photo-gallery/#homes",
+    "/residential-300-series-awning-gallery/": "/photo-gallery/#homes",
+    "/residential-900-series-awning-gallery/": "/photo-gallery/#homes",
+    "/roof-dryer-vents-gallery/": "/photo-gallery/#up-close",
+    "/mcvaneys/": "/photo-gallery/#storefronts"
+  }
+}

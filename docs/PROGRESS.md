@@ -32,8 +32,16 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
   merged posts still need writing into their target pages (content task, with the 11 "improve" pages).
 - Dated prices removed in the build from /comparing-awning-prices/ (copper $300–600, aluminum $200).
 
+- Later: home meta trimmed (build only); bylines/dates removed; installed-photo strips limited to professional photos;
+  collection help section rebuilt as cards; contact form restored as a Netlify form (notifications to
+  emile@joiroofing.com set in Netlify by Andre'); guest add-to-cart test on the live store passed ($1,073 = $880 + $193,
+  tax 9.25%); billing phone already required at checkout.
+- Gallery: 20 gallery pages consolidated into one /photo-gallery/ (On homes, Storefronts & businesses, Up close, Shop
+  photos); Fine Products dropped; every old gallery address 301s to its section (`lib/gallery-consolidation.json`).
+
 ### What's next
-1. Andre' reviews the home page; content pass on the merge targets and "improve" pages. Then Flambeaux treatment for collection and product pages.
+1. Launch date from Andre' → launch-day host ticket. Email routing to emile@joiroofing.com: info@ forwarder (host),
+   WooCommerce order email recipients (Andre'). Content pass on merge targets later (SEO tabled). Then Flambeaux treatment for collection and product pages.
 2. Netlify auto-deploy fix (relink or build hook).
 3. Live guest add-to-cart test (needs Andre's yes). Launch-day host ticket and date.
 4. **SEO before launch** (Andre'): titles/meta, blog trim (many thin posts; no Search Console access yet, so

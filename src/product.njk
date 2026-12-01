@@ -161,14 +161,14 @@ eleventyComputed:
     </table>
   </section>
 
-  {%- set inst = wp.pages | installedPhotos(p.series, 4) if (p.category and p.category.slug == 'copper-awnings') else null %}
+  {%- set inst = wp.galleryPages | installedPhotos(p.series, 4) if (p.category and p.category.slug == 'copper-awnings') else null %}
   {%- set galPath = GALLERY[p.category.slug] if p.category else null %}
-  {%- set gal = wp.pages | byPath(galPath) if galPath else null %}
+  {%- set gal = wp.galleryPages | byPath(galPath) if galPath else null %}
   {%- if inst and inst.photos.length %}
   <section class="sec-sm">
     <div class="sec-head">
       <h2 class="h-md">{{ 'See it installed' if inst.matched else 'Copper awnings, installed' }}</h2>
-      <a href="{{ inst.path }}" class="more-link">{{ (p.series + ' projects in the gallery →') if inst.matched else 'See all projects →' }}</a>
+      <a href="{{ wp.galleryMoved[inst.path] or '/photo-gallery/' }}" class="more-link">See more in the gallery →</a>
     </div>
     <div class="grid-4">{% for ph in inst.photos %}<a href="{{ ph.full }}" data-lb data-cap="{{ ph.title }}"><img class="rounded cover-43" src="{{ ph.full | img(600) }}" alt="{{ ph.alt or ph.title }}" loading="lazy"></a>{% endfor %}</div>
   </section>
@@ -176,9 +176,9 @@ eleventyComputed:
   <section class="sec-sm">
     <div class="sec-head">
       <h2 class="h-md">Installed and in the shop</h2>
-      <a href="{{ gal.path }}" class="more-link">{{ gal.title }} →</a>
+      <a href="{{ wp.galleryMoved[gal.path] or '/photo-gallery/' }}" class="more-link">See more in the gallery →</a>
     </div>
-    <div class="grid-4">{% for ph in gal.gallery.photos | batch(4) | first %}<a href="{{ ph.full }}" data-lb data-cap="{{ gal.title }}"><img class="rounded cover-43" src="{{ ph.full | img(600) }}" alt="{{ ph.alt or gal.title }}" loading="lazy"></a>{% endfor %}</div>
+    <div class="grid-4">{% for ph in (gal.gallery.photos | goodPhotos) | batch(4) | first %}<a href="{{ ph.full }}" data-lb data-cap="{{ gal.title }}"><img class="rounded cover-43" src="{{ ph.full | img(600) }}" alt="{{ ph.alt or gal.title }}" loading="lazy"></a>{% endfor %}</div>
   </section>
   {%- endif %}
 

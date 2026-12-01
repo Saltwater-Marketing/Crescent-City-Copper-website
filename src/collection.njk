@@ -115,15 +115,15 @@ eleventyComputed:
   </div>
 </section>
 
-{%- set inst = wp.pages | installedPhotos(null, 4) if c.slug == 'copper-awnings' else null %}
-{%- set gal = wp.pages | byPath(GALLERY[c.slug]) if GALLERY[c.slug] else null %}
+{%- set inst = wp.galleryPages | installedPhotos(null, 4) if c.slug == 'copper-awnings' else null %}
+{%- set gal = wp.galleryPages | byPath(GALLERY[c.slug]) if GALLERY[c.slug] else null %}
 {%- set galGood = (gal.gallery.photos | goodPhotos) if gal and gal.gallery else [] %}
 {%- set photos = inst.photos if inst else (galGood | batch(4) | first if galGood.length >= 4 else []) %}
 {%- if photos.length %}
 <section class="wrap sec">
   <div class="sec-head">
     <h2 class="h-md">{{ c.short }}, installed</h2>
-    <a class="more-link" href="{{ gal.path if gal else '/photo-gallery/' }}">See all projects →</a>
+    <a class="more-link" href="{{ (wp.galleryMoved[gal.path] if gal else '') or '/photo-gallery/' }}">See more in the gallery →</a>
   </div>
   <div class="grid-4">{% for ph in photos %}<a href="{{ ph.full }}" data-lb><img class="rounded cover-32" src="{{ ph.full | img(600) }}" alt="{{ ph.alt or (ph.title or c.name) }}" loading="lazy"></a>{% endfor %}</div>
 </section>

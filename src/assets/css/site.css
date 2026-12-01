@@ -487,6 +487,24 @@ html.lbx-open, html.lbx-open body { overflow: hidden; }
 .cf-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 @media (max-width: 720px) { .cf-row { grid-template-columns: minmax(0, 1fr); } .contact-form { padding: 20px 16px; } }
 
+/* ---------- Gallery (one page, Flambeaux pattern) ---------- */
+.title-band { background: var(--patina); color: var(--white); border-bottom: 4px solid var(--copper); padding: 8px 0 36px; }
+.title-band h1 { margin: 0 0 10px; font-size: 56px; color: var(--white); }
+.title-band p { max-width: 44em; margin: 0 0 22px; color: rgba(255, 255, 255, .92); }
+.g-jump { display: flex; flex-wrap: wrap; gap: 10px; }
+.g-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 22px; color: var(--white); text-decoration: none; font-weight: 600; }
+.g-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.g-jump span { font-weight: 400; margin-left: 4px; opacity: .85; }
+.g-sec { padding-top: 64px; scroll-margin-top: 140px; }
+.g-sec .h-lg { margin: 0 0 6px; }
+.g-line { margin: 0; }
+.g-grid { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.g-grid a { display: block; overflow: hidden; }
+.g-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .3s; }
+.g-grid a:hover img { transform: scale(1.04); }
+@media (max-width: 1080px) { .g-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .title-band h1 { font-size: 40px; } .g-sec { padding-top: 40px; } }
+
 /* ---------- Type refinement (Flambeaux pattern): serif display headings, regular weight, sentence case ---------- */
 h1, h2, .h-xl, .h-lg, .h-md, .h-sm, .hero h1, .catalog h2, .cat-name, .pc-name, .c-hero h1, .p-name, .pd-title, .prose h2, .prose h3 { font-family: var(--serif); font-weight: 400; letter-spacing: 0; text-transform: none; }
 .ftr-h, .kicker { font-family: var(--font); }

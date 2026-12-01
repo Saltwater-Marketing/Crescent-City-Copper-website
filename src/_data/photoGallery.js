@@ -1,34 +1,40 @@
-// The Project Gallery page (/photo-gallery/): every gallery page's photos, grouped, in the order the current
-// WordPress gallery hub lists them. Each group links to its own gallery page and, where one exists, to the product.
+// The one Gallery page (/photo-gallery/), in the pattern of the Flambeaux gallery: sections with jump links at the top.
+// Photos come from the old WordPress gallery pages (now redirected here, lib/gallery-consolidation.json).
+// Professional photos (docs/LARGE-PHOTOS.csv) come first in each section; the same photo never shows twice.
+// "Fine Products" is left out (Andre', 2026-12-01).
+const fs = require('node:fs');
 const { load } = require('../../lib/wp.js');
-const { loadRaw } = require('../../lib/woo.js');
-const { build } = require('../../lib/catalog.js');
 
-const KIND = path => (/commercial|restaurant|boutique|mcvaney|custom-oversize/.test(path) ? 'Commercial & custom'
-  : /residential|home|patio|copper-awnings-gallery/.test(path) ? 'Residential awnings' : 'Products & shop');
-const SHOP = {
-  '/chimney-caps-gallery/': '/product-category/copper-chimney-caps/', '/louvers-gallery/': '/product-category/copper-louvers/',
-  '/cupolas-gallery/': '/product-category/cupolas/', '/roof-dryer-vents-gallery/': '/product-category/copper-roof-and-dryer-vents/',
-  '/copper-awnings-gallery/': '/product-category/copper-awnings/',
-};
+const GOOD = new Set(fs.readFileSync('docs/LARGE-PHOTOS.csv', 'utf8').split('\n').slice(1)
+  .map(l => (l.split(',')[2] || '').split('/').pop()).filter(Boolean));
+const file = u => String(u || '').split('?')[0].split('/').pop().replace(/-\d+x\d+(?=\.\w+$)/, '').toLowerCase();
+
+const SECTIONS = [
+  { id: 'homes', title: 'On homes', line: 'Copper awnings over front doors, windows and patios, from New Orleans cottages to Northshore homes.',
+    shop: { label: 'Shop copper awnings', url: '/product-category/copper-awnings/' } },
+  { id: 'storefronts', title: 'Storefronts & businesses', line: 'Matched awnings across storefronts, restaurants and offices, many built to custom sizes and shapes.',
+    shop: { label: 'Ask about commercial work', url: '/commercial-awnings/' } },
+  { id: 'up-close', title: 'Up close', line: 'Awnings, chimney caps, cupolas, louvers and vents, photographed as they leave the shop.',
+    shop: { label: 'Shop all products', url: '/products/' } },
+  { id: 'shop-photos', title: 'Shop photos', line: 'Inside our New Orleans shop: copper sheet cut, formed and finished by hand.',
+    shop: null },
+];
 
 module.exports = async () => {
   const wp = await load();
-  const catalog = build(await loadRaw());
-  const byPath = Object.fromEntries(wp.pages.map(p => [p.path, p]));
-  const order = (wp.galleryHub && wp.galleryHub.gallery ? wp.galleryHub.gallery.tiles.map(t => t.href) : []);
-  // Hub order first, then any other gallery page with photos
-  const paths = [...new Set([...order, ...wp.pages.filter(p => p.gallery && p.gallery.photos.length).map(p => p.path)])];
-  let n = 0;
-  const groups = paths.map(path => byPath[path]).filter(p => p && p.gallery && p.gallery.photos.length).map(p => {
-    const product = p.gallery.series ? catalog.products.find(x => x.series === p.gallery.series && !x.hidden) : null;
-    const shop = product ? { label: `Shop the ${p.gallery.series}`, url: product.path }
-      : SHOP[p.path] ? { label: 'Shop these products', url: SHOP[p.path] }
-      : /custom|patio|commercial|restaurant|boutique|mcvaney/.test(p.path) ? { label: 'Ask about custom work', url: '/custom-copper-awnings/' } : null;
-    return {
-      title: p.title.replace(/\s*Gallery$/i, ''), path: p.path, kind: KIND(p.path), shop,
-      photos: p.gallery.photos.map(ph => ({ ...ph, i: n++ })),
-    };
-  });
-  return { groups, kinds: [...new Set(groups.map(g => g.kind))], count: n };
+  const moved = wp.galleryMoved;
+  const bySection = Object.fromEntries(SECTIONS.map(s => [s.id, []]));
+  const seen = new Set();
+  for (const g of wp.galleryPages) {
+    const id = (moved[g.path] || '').split('#')[1];
+    if (!id || !bySection[id]) continue; // Fine Products and anything unmapped
+    for (const ph of g.gallery.photos) {
+      const f = file(ph.full);
+      if (seen.has(f)) continue;
+      seen.add(f);
+      bySection[id].push({ ...ph, good: GOOD.has(String(ph.full).split('/').pop()), from: g.title.replace(/\s*Gallery$/i, '') });
+    }
+  }
+  const sections = SECTIONS.map(s => ({ ...s, photos: bySection[s.id].sort((a, b) => b.good - a.good) })).filter(s => s.photos.length);
+  return { sections, count: sections.reduce((n, s) => n + s.photos.length, 0) };
 };

@@ -16,7 +16,7 @@ description: "Every page on the Crescent City Copper website: products, guides, 
   <section><h2>Pages</h2><ul>
     {%- for pg in wp.pages | sort(false, false, 'title') %}{% if not pg.gallery and pg.path != '/thank-you/' %}<li><a href="{{ pg.path }}">{{ pg.title }}</a></li>{% endif %}{% endfor %}
   </ul>
-  <h2>Photo galleries</h2><ul>
+  <h2>Photo gallery</h2><ul>
     <li><a href="/photo-gallery/">Project gallery</a></li>
     {%- for pg in wp.pages | sort(false, false, 'title') %}{% if pg.gallery %}<li><a href="{{ pg.path }}">{{ pg.title }}</a></li>{% endif %}{% endfor %}
   </ul></section>

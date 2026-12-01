@@ -320,6 +320,92 @@
   to = "/commercial-awnings/"
   status = 301
 
+# ---------- Gallery pages consolidated into /photo-gallery/ (2026-12-01) ----------
+[[redirects]]
+  from = "/chimney-caps-gallery/"
+  to = "/photo-gallery/#up-close"
+  status = 301
+[[redirects]]
+  from = "/commercial-700-series-awning-gallery/"
+  to = "/photo-gallery/#storefronts"
+  status = 301
+[[redirects]]
+  from = "/commercial-custom-gallery/"
+  to = "/photo-gallery/#storefronts"
+  status = 301
+[[redirects]]
+  from = "/copper-awnings-gallery/"
+  to = "/photo-gallery/#up-close"
+  status = 301
+[[redirects]]
+  from = "/cupolas-gallery/"
+  to = "/photo-gallery/#up-close"
+  status = 301
+[[redirects]]
+  from = "/custom-boutique-awning-gallery/"
+  to = "/photo-gallery/#storefronts"
+  status = 301
+[[redirects]]
+  from = "/custom-oversize-awning-gallery/"
+  to = "/photo-gallery/#storefronts"
+  status = 301
+[[redirects]]
+  from = "/custom-oversize-sweep-awning-gallery/"
+  to = "/photo-gallery/#storefronts"
+  status = 301
+[[redirects]]
+  from = "/custom-residential-patio-awnings-gallery/"
+  to = "/photo-gallery/#homes"
+  status = 301
+[[redirects]]
+  from = "/custom-scalloped-restaurant-awning-gallery/"
+  to = "/photo-gallery/#storefronts"
+  status = 301
+[[redirects]]
+  from = "/home-gallery/"
+  to = "/photo-gallery/#homes"
+  status = 301
+[[redirects]]
+  from = "/louvers-gallery/"
+  to = "/photo-gallery/#up-close"
+  status = 301
+[[redirects]]
+  from = "/manufacturing-process-gallery/"
+  to = "/photo-gallery/#shop-photos"
+  status = 301
+[[redirects]]
+  from = "/product-photo-gallery/"
+  to = "/photo-gallery/"
+  status = 301
+[[redirects]]
+  from = "/residential-1000-series-awning-gallery/"
+  to = "/photo-gallery/#homes"
+  status = 301
+[[redirects]]
+  from = "/residential-150-series-awning-gallery/"
+  to = "/photo-gallery/#homes"
+  status = 301
+[[redirects]]
+  from = "/residential-250-series-awning-gallery/"
+  to = "/photo-gallery/#homes"
+  status = 301
+[[redirects]]
+  from = "/residential-300-series-awning-gallery/"
+  to = "/photo-gallery/#homes"
+  status = 301
+[[redirects]]
+  from = "/residential-900-series-awning-gallery/"
+  to = "/photo-gallery/#homes"
+  status = 301
+[[redirects]]
+  from = "/roof-dryer-vents-gallery/"
+  to = "/photo-gallery/#up-close"
+  status = 301
+[[redirects]]
+  from = "/mcvaneys/"
+  to = "/photo-gallery/#storefronts"
+  status = 301
+
 # Old photo and PDF links keep working: the files stay on WordPress
 [[redirects]]
   from = "/wp-content/*"
