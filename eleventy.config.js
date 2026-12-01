@@ -49,6 +49,14 @@ module.exports = function (eleventyConfig) {
     for (let i = 0; mix.length < n && i < 10; i++) for (const a of perGallery) if (a[i] && mix.length < n) mix.push(a[i]);
     return { matched: false, photos: mix.length >= n ? mix : [], path: '/photo-gallery/' };
   });
+  // New local number (Andre', 2026-12-01): replaces the old one everywhere, including text that comes from WordPress
+  eleventyConfig.addTransform('localPhone', (content, outputPath) => {
+    if (!outputPath || !/\.(html|xml|json)$/.test(outputPath)) return content;
+    return content
+      .replace(/(tel:)(\+?1)?5047330331/g, '$1+15042675327')
+      .replace(/\(504\)\s?733[-. ]0331/g, '504-267-5327')
+      .replace(/504([-. ])733\1?0331/g, (m, sep) => sep === '.' ? '504.267.5327' : '504-267-5327');
+  });
   return {
     dir: { input: 'src', includes: '_includes', data: '_data', output: '_site' },
     htmlTemplateEngine: 'njk', markdownTemplateEngine: 'njk',
