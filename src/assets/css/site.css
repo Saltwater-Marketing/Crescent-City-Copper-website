@@ -1,24 +1,25 @@
 /* Crescent City Copper. Colours and type from the approved Phase 1 design (design/README.md).
    Rule: no grey body or sub-copy text. Dark text on light, white on dark. */
 :root {
-  /* Copper and its patina: deep verdigris green for weight, polished copper for accents, warm ivory grounds */
+  /* Deep navy for weight (blue is copper's complement, so the copper reads warmest), polished copper accents, warm
+     ivory grounds. Chosen by Andre' 2026-12-01 over patina green and ivory/charcoal. (--patina* names kept.) */
   --ink: #1D2321;
   --ground: #FFFFFF;
   --soft: #F8F4EE;          /* warm ivory */
   --white: #FFFFFF;
   --line: #E7DFD4;
   --header: #FFFFFF;
-  --patina: #173F3B;        /* deep verdigris */
-  --patina-2: #23564F;
+  --patina: #1B2B3C;        /* deep navy */
+  --patina-2: #263B52;
   --copper: #A9531F;        /* polished copper: buttons (white text passes AA) */
   --copper-dark: #8A4116;
   --link: #9A4A1A;
   --red: #8A4116;
   --amber: #D98A4E;
   --accent: #E3A06C;        /* light copper on dark green */
-  --green: #173F3B;
-  --green-line: #2F5E57;
-  --footer: #173F3B;
+  --green: #1B2B3C;
+  --green-line: #3B5068;
+  --footer: #1B2B3C;
   --opt: #8A8178;
   --pale: #F6EDE4;
   --radius: 3px;
@@ -159,17 +160,13 @@ a.mn-item { padding: 14px 0; }
 .crumbs-light, .crumbs-light a { color: var(--white); }
 
 /* ---------- Home ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--patina); color: var(--white); min-height: 580px; }
-.hero-copy { align-self: center; padding: 56px 56px 56px max(24px, calc((100vw - 1360px) / 2 + 24px)); }
-.hero h1 { margin: 10px 0 18px; font-size: 54px; line-height: 1.04; color: var(--white); }
-.hero .kicker { color: var(--accent); }
-.hero-call a { color: var(--white); font-weight: 700; }
-.hero-copy > p { color: rgba(255, 255, 255, .92); }
-.hero-copy > p { margin: 0 0 24px; font-size: 19px; max-width: 30em; }
-.hero-copy .kicker { margin: 0; font-size: 14px; }
-.hero-call { margin: 16px 0 0 !important; font-size: 16px !important; }
-.hero-photo { position: relative; min-height: 100%; border-left: 6px solid var(--copper); }
-.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 15%; display: block; }
+.hero { background: var(--patina); }
+.hero-photo img { width: 100%; height: clamp(360px, 58vh, 640px); object-fit: cover; object-position: 40% 22%; display: block; }
+.hero-band { background: var(--patina); color: var(--white); border-top: 4px solid var(--copper); text-align: center; }
+.hero-band .wrap { padding-top: 48px; padding-bottom: 52px; }
+.hero h1 { margin: 0 0 26px; font-size: clamp(26px, 3.4vw, 48px); line-height: 1.12; color: var(--white); }
+.hero h1 .l1, .hero h1 .l2 { display: block; }
+.hero h1 .nw { white-space: nowrap; }
 .handmade { background: var(--white); }
 .hm-grid { padding-top: 88px; padding-bottom: 88px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
 .hm-img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 10px 28px rgba(34, 32, 30, .18); }
@@ -522,8 +519,6 @@ h1, h2, .h-xl, .h-lg, .h-md, .h-sm, .hero h1, .catalog h2, .cat-name, .pc-name, 
 
 }
 @media (max-width: 1080px) {
-  .hero h1 { font-size: 40px; }
-  .hero-copy { padding: 40px 32px; }
   .hm-grid { gap: 40px; }
   .nav-desktop, .hdr-search, .hdr-phone { display: none; }
   .nav-toggle, .msearch-link, .mcall { display: inline-flex; }
@@ -556,12 +551,9 @@ h1, h2, .h-xl, .h-lg, .h-md, .h-sm, .hero h1, .catalog h2, .cat-name, .pc-name, 
   .util-long { display: none; }
   .hdr-logo img { height: 44px; }
   .icon-btn { width: 40px; }
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .hero-photo { order: -1; aspect-ratio: 4 / 3; }
-  .hero-photo img { object-position: 30% 30%; }
-  .hero-copy { padding: 28px 20px 36px; }
-  .hero h1 { font-size: 34px; }
-  .hero-copy > p { font-size: 17px; margin-bottom: 20px; }
+  .hero-photo img { height: auto; aspect-ratio: 4 / 3; object-position: 35% 25%; }
+  .hero-band .wrap { padding-top: 30px; padding-bottom: 34px; }
+  .hero h1 { font-size: clamp(22px, 6.6vw, 30px); margin-bottom: 20px; }
   .hero .btn { width: 100%; }
   .hm-grid { grid-template-columns: minmax(0, 1fr); padding-top: 44px; padding-bottom: 44px; gap: 28px; }
   .hm-img { max-width: 420px; }
