@@ -18,23 +18,23 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 - Not built yet: Phase 3 checkout theme, Phase 4 WooCommerce → Netlify webhook. Recommended: launch with today's
   checkout look on `shop.` (it works; phone already required) and do Phase 3 right after; set the webhook on launch day.
 
-### What's needed from the host (launch-day ticket, needs a date)
-1. Confirm .75 is the permanent server IP; update SPF to the IP mail actually sends from; DMARC `p=none` (optional).
-2. Confirm the `shop.` SSL certificate renews automatically (current one expires about 2026-12-30).
-3. Launch morning: fresh full backup; WordPress address → `https://shop.crescentcitycopper.com` + database
-   search-replace; clear caches; 301 browsing pages on `shop.` to the bare domain (cart, checkout, my-account,
-   wp-admin, wp-login, wp-json, wc-api and wp-content stay on `shop.`).
-4. DNS (host or Andre'): bare domain A → 75.2.60.5; `www` CNAME → crescent-city-copper-website.netlify.app;
-   `ftp` CNAME → A record to the server IP; `mail.`, MX, SPF/DKIM unchanged.
-5. info@ forwarder → emile@joiroofing.com (if Andre' can't do it in cPanel).
-6. Someone on call for the launch hour in case of rollback.
+### Update (same night): host's email changes the plan
+- The host moved the site to CCC's **own hosting account on Nov 3** (new server, 144.208.108.75). The domain kept
+  pointing at the old server, whose copy became the placeholder page (the 11-30 outage). Host has pointed the domain
+  at the new account. Spot check: home, products, a product page, cart, wp-login and Store API all 200.
+- **DNS moves to Cloudflare (host-managed), not GoDaddy DNS:** Andre' changes the nameservers at GoDaddy to
+  `alina.ns.cloudflare.com` / `rene.ns.cloudflare.com`. Host says website and email records are already there.
+- Host is redoing `shop.` (+ its own SSL) and `mail.`/MX on the new account (earlier prep was done on the old server).
+- info@ forwards to ejuneau@nocoxmail.com (works). The info@ mailbox itself is full (1 GB, nothing stored since
+  April 2023): client's call whether to raise or clear it. Emile email routing dropped (not requested). No backup
+  request needed (host backs up daily).
+- Asked the host: Cloudflare access for Andre' (or a fast turnaround on the launch DNS change), SPF for the new
+  server, Netlify records set to "DNS only".
 
-**Launch set for Tuesday, December 1, 2026** (Andre', Monday night). Host ticket drafted with that date.
-
-### Still open on our side
-- WooCommerce order email recipients → Emile (Andre', wp-admin). PayPal IPN/Auto Return email to client.
-- Launch day: Netlify domains + env (`WC_URL`/`SHOP_URL` → `shop.`, `SITE_LIVE=true`), rebuild via build hook,
-  test order + refund (Andre's yes), Search Console sitemap.
+### Launch, once the host confirms
+Nameservers on Cloudflare; `shop.` + SSL live on the new account. Then together: WordPress address → `shop.`,
+Cloudflare: `@` A → 75.2.60.5 and `www` CNAME → crescent-city-copper-website.netlify.app (DNS only), Netlify domain +
+env (`WC_URL`/`SHOP_URL` → `shop.`, `SITE_LIVE=true`), rebuild, checks, test order (Andre's yes), sitemap.
 
 ---
 
