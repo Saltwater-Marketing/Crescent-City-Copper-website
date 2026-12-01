@@ -21,19 +21,14 @@ eleventyComputed:
 ---
 {%- set HERO = { 'copper-awnings': 'awnings-windows', 'copper-chimney-caps': 'chimney-caps-home', 'cupolas': 'awning-entry', 'copper-louvers': 'awning-entry', 'copper-leader-heads-or-conductor-heads': 'awnings-windows', 'copper-roof-and-dryer-vents': 'chimney-caps-home' } -%}
 {%- set GALLERY = { 'copper-chimney-caps': '/chimney-caps-gallery/', 'copper-louvers': '/louvers-gallery/', 'cupolas': '/cupolas-gallery/', 'copper-roof-and-dryer-vents': '/roof-dryer-vents-gallery/' } -%}
-{%- set GUIDE = { 'copper-awnings': '/how-to-choose-the-right-copper-awning/', 'copper-chimney-caps': '/copper-chimney-caps-info/', 'cupolas': '/copper-cupolas/', 'copper-louvers': '/copper_louvers/', 'copper-leader-heads-or-conductor-heads': '/copper-leader-heads/', 'copper-roof-and-dryer-vents': '/copper-roof-vents/' } -%}
 {%- set hero = HERO[c.slug] or 'awnings-windows' -%}
 <section class="c-hero">
-  <img class="c-hero-img" src="/assets/img/{{ hero }}.webp" srcset="/assets/img/{{ hero }}-700.webp 700w, /assets/img/{{ hero }}.webp 1200w" sizes="(max-width: 720px) 100vw, 55vw" alt="" aria-hidden="true" fetchpriority="high">
-  <div class="wrap c-hero-inner">
-    <div class="c-hero-text">
+  <div class="c-hero-photo"><img src="/assets/img/{{ hero }}.webp" srcset="/assets/img/{{ hero }}-700.webp 700w, /assets/img/{{ hero }}.webp 1200w" sizes="100vw" alt="" aria-hidden="true" fetchpriority="high"></div>
+  <div class="c-hero-band">
+    <div class="wrap c-hero-inner">
       <nav aria-label="Breadcrumb" class="crumbs crumbs-light"><a href="/">Home</a> / <a href="/products/">Products</a> / <span aria-current="page">{{ c.short }}</span></nav>
       <h1>{{ c.name }}</h1>
       {%- if c.intro %}<p class="c-intro">{{ c.intro }}</p>{% endif %}
-      <div class="btn-row">
-        <a class="btn btn-primary" href="{{ site.phoneHref }}">Call about sizing</a>
-        <a class="btn btn-ghost-light" href="{{ GUIDE[c.slug] }}">{{ 'How to choose' if c.slug == 'copper-awnings' else 'Learn more' }}</a>
-      </div>
     </div>
   </div>
 </section>
@@ -71,7 +66,7 @@ eleventyComputed:
           <p class="p-note">{% if p.material %}Hand fabricated from {{ p.material }}{% else %}Fabricated in New Orleans{% endif %}{% if p.sizeCount > 1 %} · {{ p.sizeCount }} sizes{% endif %}</p>
           <div class="p-foot">
             <span class="p-price">{{ p.fromText }}</span>
-            <a class="btn btn-primary btn-sm" href="{{ p.path }}" aria-label="{{ ('Choose size: ' if p.sizeCount > 1 else 'View ') + p.name }}">{{ 'Choose size' if p.sizeCount > 1 else 'View' }}</a>
+            <a class="btn btn-primary btn-sm" href="{{ p.path }}" aria-label="Shop now: {{ p.name }}">Shop now</a>
           </div>
         </div>
       </article>

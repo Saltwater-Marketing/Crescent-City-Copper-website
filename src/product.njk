@@ -137,7 +137,6 @@ eleventyComputed:
       <dl class="pd-facts">
         <dt>Shipping</dt><dd>{{ site.shipping }}</dd>
         <dt>Lead time</dt><dd>{{ site.leadTime }}</dd>
-        <dt>Returns</dt><dd>{{ site.returnsStandard if p.returnable else site.returnsCustom }} <a href="/return-policy/">Return policy</a></dd>
       </dl>
     </div>
   </div>
@@ -200,6 +199,5 @@ eleventyComputed:
 {%- if p.purchasable %}
 <div class="m-bar">
   <a class="m-talk" href="{{ site.phoneHref }}"><span>Talk to us</span><strong>{{ site.phone }}</strong></a>
-  <a class="m-add" href="#summary">Add · <span data-js="m-total">{{ p.price | money }}</span></a>
 </div>
 {%- endif %}
