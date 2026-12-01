@@ -62,6 +62,18 @@
   from = "/wp-login.php"
   to = "https://shop.crescentcitycopper.com/wp-login.php"
   status = 301
+[[redirects]]
+  from = "/wp-json/*"
+  to = "https://shop.crescentcitycopper.com/wp-json/:splat"
+  status = 301
+# PayPal Standard payment notices (IPN) posted to the old address: passed through to WooCommerce unchanged.
+# A proxy (200), not a redirect, because PayPal does not follow redirects and the POST body must arrive intact.
+[[redirects]]
+  from = "/"
+  query = {wc-api = ":api"}
+  to = "https://shop.crescentcitycopper.com/?wc-api=:api"
+  status = 200
+  force = true
 # Old photo and PDF links keep working: the files stay on WordPress
 [[redirects]]
   from = "/wp-content/*"
