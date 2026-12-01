@@ -31,13 +31,24 @@ module.exports = function (eleventyConfig) {
     return /crescent city copper/i.test(s) ? s : `${s} | Crescent City Copper`;
   });
   // Photos from galleries for a product or collection "installed" strip: same series first, then any awning gallery
+  // "Installed" photo strips use only the professional photos (1,200 px and wider, docs/LARGE-PHOTOS.csv; Andre',
+  // 2026-12-01: phone snapshots don't sell). Series match first; otherwise one photo per project so no house repeats.
+  // Fewer than 4 good photos: the strip is not shown.
+  const GOOD = new Set(require('node:fs').readFileSync('docs/LARGE-PHOTOS.csv', 'utf8').split('\n').slice(1)
+    .map(l => (l.split(',')[2] || '').split('/').pop()).filter(Boolean));
+  const isGood = ph => GOOD.has(String(ph.full || '').split('?')[0].split('/').pop());
+  eleventyConfig.addFilter('goodPhotos', photos => (photos || []).filter(isGood));
   eleventyConfig.addFilter('installedPhotos', (pages, series, n) => {
+    n = n || 4;
     const gals = (pages || []).filter(p => p.gallery && p.gallery.photos.length && /awning|mcvaney/i.test(p.title));
-    const same = series ? gals.filter(g => g.gallery.series === series) : [];
-    const photos = (same.length ? same : gals).flatMap(g => g.gallery.photos.map(ph => ({ ...ph, page: g.path, title: g.title })));
-    return { matched: same.length > 0, photos: photos.slice(0, n || 4), path: same.length ? same[0].path : '/photo-gallery/' };
+    const good = g => g.gallery.photos.filter(isGood).map(ph => ({ ...ph, page: g.path, title: g.title }));
+    const same = series ? gals.filter(g => g.gallery.series === series).flatMap(good) : [];
+    if (same.length >= n) return { matched: true, photos: same.slice(0, n), path: same[0].page };
+    const perGallery = gals.map(good).filter(a => a.length);
+    const mix = [];
+    for (let i = 0; mix.length < n && i < 10; i++) for (const a of perGallery) if (a[i] && mix.length < n) mix.push(a[i]);
+    return { matched: false, photos: mix.length >= n ? mix : [], path: '/photo-gallery/' };
   });
-
   return {
     dir: { input: 'src', includes: '_includes', data: '_data', output: '_site' },
     htmlTemplateEngine: 'njk', markdownTemplateEngine: 'njk',

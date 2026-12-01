@@ -172,7 +172,7 @@ eleventyComputed:
     </div>
     <div class="grid-4">{% for ph in inst.photos %}<a href="{{ ph.full }}" data-lb data-cap="{{ ph.title }}"><img class="rounded cover-43" src="{{ ph.full | img(600) }}" alt="{{ ph.alt or ph.title }}" loading="lazy"></a>{% endfor %}</div>
   </section>
-  {%- elif gal and gal.gallery and gal.gallery.photos.length %}
+  {%- elif gal and gal.gallery and (gal.gallery.photos | goodPhotos).length >= 4 %}
   <section class="sec-sm">
     <div class="sec-head">
       <h2 class="h-md">Installed and in the shop</h2>

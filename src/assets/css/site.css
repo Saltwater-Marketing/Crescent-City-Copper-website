@@ -280,7 +280,19 @@ a.p-card:hover { color: var(--ink); box-shadow: 0 6px 20px rgba(0, 0, 0, .1); }
 .p-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .p-price { font-weight: 700; font-size: 20px; }
 .p-grid-4 .p-price { font-size: 17px; margin-top: auto; }
-.help { padding-top: 72px; padding-bottom: 72px; gap: 48px; }
+.help-band { background: var(--patina); color: var(--white); }
+.help-grid { padding-top: 64px; padding-bottom: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.help-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; border: 1px solid var(--green-line); border-top: 3px solid var(--copper); background: rgba(255, 255, 255, .04); }
+.help-card svg { color: var(--accent); }
+.help-card h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--white); }
+.help-card p { margin: 0; color: rgba(255, 255, 255, .92); }
+.help-card .btn { margin-top: 8px; }
+.help-mail, .help-link { color: var(--white); font-weight: 600; margin-top: auto; text-underline-offset: 3px; }
+.help-mail { margin-top: 2px; font-weight: 500; font-size: 15px; }
+.help-mail:hover, .help-link:hover { color: var(--accent); }
+.help-facts { margin: 0; padding: 0 0 0 18px; color: rgba(255, 255, 255, .92); }
+.help-facts li { margin-bottom: 4px; }
+.help-facts li::marker { color: var(--accent); }
 .help p { margin: 0 0 14px; }
 .big-phone { font-weight: 700; font-size: 26px; color: var(--ink); }
 
@@ -574,7 +586,8 @@ h1, h2, .h-xl, .h-lg, .h-md, .h-sm, .hero h1, .catalog h2, .cat-name, .pc-name, 
   .p-grid-4 .p-body { padding: 12px; }
   .p-grid-4 .p-name { font-size: 16px; }
   .p-img { height: 220px; }
-  .help { padding-top: 40px; padding-bottom: 40px; }
+  .help-grid { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 40px; gap: 16px; }
+  .help-card { padding: 22px 20px; }
   .pd-title { font-size: 32px; }
   .pd-photo { min-height: 260px; padding: 16px; }
   .opts { grid-template-columns: minmax(0, 1fr); }

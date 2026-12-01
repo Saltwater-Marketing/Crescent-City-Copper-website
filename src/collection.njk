@@ -86,31 +86,39 @@ eleventyComputed:
 </section>
 {%- endif %}
 
-<section class="band-white">
-  <div class="wrap grid-3 help">
-    <div>
-      <h2 class="h-md">Ask about custom sizes</h2>
-      <p>The {{ c.short | lower }} above are listed in their standard sizes and dimensions. We're sheet metal fabricators, so we can build any of them to your measurements.</p>
-      <a class="big-phone" href="{{ site.phoneHref }}">{{ site.phone }}</a>
-      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+<section class="help-band" aria-label="Help ordering">
+  <div class="wrap help-grid">
+    <div class="help-card help-card-lead">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21 21 3M7 21l-4-4M11 21l-2-2M15 21l-2-2M3 13l2 2M3 9l2 2M3 5l2 2"/></svg>
+      <h2>Need a custom size?</h2>
+      <p>Every piece above can be built to your measurements, in any size or shape.</p>
+      <a class="btn btn-primary" href="{{ site.phoneHref }}">Call {{ site.phone }}</a>
+      <a class="help-mail" href="mailto:{{ site.email }}">or email {{ site.email }}</a>
     </div>
-    <div id="guide">
-      {%- set guide = wp.pages | byPath(GUIDE[c.slug]) %}
-      <h2 class="h-sm">{{ guide.title if guide else 'Why copper' }}</h2>
-      <p>{{ (guide.excerpt or (guide.html | plain)) | truncate(380) if guide else 'Copper forms a patina that protects the metal underneath, so it lasts for decades with little maintenance.' }}</p>
-      {% if guide %}<p><a href="{{ guide.path }}">Read the guide →</a></p>{% endif %}
+    {%- set guide = wp.pages | byPath(GUIDE[c.slug]) %}
+    <div class="help-card" id="guide">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
+      <h2>Not sure which style?</h2>
+      <p>Sizes, profiles and brackets explained in a short guide.</p>
+      {% if guide %}<a class="help-link" href="{{ guide.path }}">Read: {{ guide.title }}</a>{% else %}<a class="help-link" href="/why-choose-copper/">Why choose copper</a>{% endif %}
     </div>
-    <div>
-      <h2 class="h-sm">Shipping and returns</h2>
-      <p>{{ site.shipping }} {{ site.leadTime }}</p>
-      <p>{{ site.returnsCustom if c.slug in ['copper-awnings', 'cupolas'] else site.returnsStandard }}</p>
+    <div class="help-card">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+      <h2>Shipping and returns</h2>
+      <ul class="help-facts">
+        <li>Built to order in New Orleans</li>
+        <li>Shipping quoted after you order ($0 at checkout)</li>
+        <li>{{ 'Custom-built: returns only if defective or damaged' if c.slug in ['copper-awnings', 'cupolas'] else '30-day returns, 15% restocking fee' }}</li>
+      </ul>
+      <a class="help-link" href="/return-policy/">Return policy</a>
     </div>
   </div>
 </section>
 
 {%- set inst = wp.pages | installedPhotos(null, 4) if c.slug == 'copper-awnings' else null %}
 {%- set gal = wp.pages | byPath(GALLERY[c.slug]) if GALLERY[c.slug] else null %}
-{%- set photos = inst.photos if inst else (gal.gallery.photos | batch(4) | first if gal and gal.gallery and gal.gallery.photos.length else []) %}
+{%- set galGood = (gal.gallery.photos | goodPhotos) if gal and gal.gallery else [] %}
+{%- set photos = inst.photos if inst else (galGood | batch(4) | first if galGood.length >= 4 else []) %}
 {%- if photos.length %}
 <section class="wrap sec">
   <div class="sec-head">
