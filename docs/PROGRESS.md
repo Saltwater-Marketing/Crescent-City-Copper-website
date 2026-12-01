@@ -26,8 +26,14 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 - Design: patina green + copper + ivory palette (was tan/black); home cards are Residential / Commercial / Custom; the
   brick house with the chimney cap is off the home page.
 
+- **Cleanup approved and applied (Andre', 2026-12-01):** 61 pages/posts retired from the build
+  (`lib/seo-cleanup.json`), each 301'd in `netlify.toml` to its target. Clean build: 212 old URLs = 144 built +
+  68 redirected, 0 missing; 0 broken internal links. "Merge" so far means redirect only: the useful points from the
+  merged posts still need writing into their target pages (content task, with the 11 "improve" pages).
+- Dated prices removed in the build from /comparing-awning-prices/ (copper $300–600, aluminum $200).
+
 ### What's next
-1. Andre' reviews the home page and the cleanup list. Then Flambeaux treatment for collection and product pages.
+1. Andre' reviews the home page; content pass on the merge targets and "improve" pages. Then Flambeaux treatment for collection and product pages.
 2. Netlify auto-deploy fix (relink or build hook).
 3. Live guest add-to-cart test (needs Andre's yes). Launch-day host ticket and date.
 4. **SEO before launch** (Andre'): titles/meta, blog trim (many thin posts; no Search Console access yet, so

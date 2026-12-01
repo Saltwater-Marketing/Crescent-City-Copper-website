@@ -74,6 +74,252 @@
   to = "https://shop.crescentcitycopper.com/?wc-api=:api"
   status = 200
   force = true
+# ---------- SEO cleanup (approved 2026-12-01, docs/seo/CONTENT-CLEANUP.csv): retired pages and posts ----------
+[[redirects]]
+  from = "/guide-to-winter-style-in-a-snow-free-area/"
+  to = "/copper-blog/"
+  status = 301
+[[redirects]]
+  from = "/top-home-design-trends-for-2018-and-2019/"
+  to = "/copper-blog/"
+  status = 301
+[[redirects]]
+  from = "/holiday-gift-guide-5-must-gift-pieces-for-everyone-on-your-list/"
+  to = "/copper-blog/"
+  status = 301
+[[redirects]]
+  from = "/add-a-fire-pit-to-your-backyard-the-safe-and-fun-way/"
+  to = "/copper-blog/"
+  status = 301
+[[redirects]]
+  from = "/decorate-your-porch-for-fall-in-3-easy-steps/"
+  to = "/copper-blog/"
+  status = 301
+[[redirects]]
+  from = "/southern-living-its-all-about-the-details/"
+  to = "/copper-blog/"
+  status = 301
+[[redirects]]
+  from = "/how-to-make-the-most-of-your-vacation-homes-decor/"
+  to = "/copper-blog/"
+  status = 301
+[[redirects]]
+  from = "/freshen-up-your-home-with-this-easy-guide-to-2016-home-trends/"
+  to = "/copper-blog/"
+  status = 301
+[[redirects]]
+  from = "/why-copper-is-good-for-roofing/"
+  to = "/why-choose-copper/"
+  status = 301
+[[redirects]]
+  from = "/if-youre-even-thinking-about-ordering-copper-products-do-it-now/"
+  to = "/products/"
+  status = 301
+[[redirects]]
+  from = "/featured-products/"
+  to = "/products/"
+  status = 301
+[[redirects]]
+  from = "/hospital-copper-uses/"
+  to = "/why-choose-copper/"
+  status = 301
+[[redirects]]
+  from = "/product-categories/"
+  to = "/products/"
+  status = 301
+[[redirects]]
+  from = "/remodel-with-copper/"
+  to = "/copper-a-green-product/"
+  status = 301
+[[redirects]]
+  from = "/copper-dryer-vents-what-are-they-and-why-choose-copper/"
+  to = "/copper-dryer-vents/"
+  status = 301
+[[redirects]]
+  from = "/why-do-copper-door-and-window-awnings-turn-green/"
+  to = "/why-does-copper-turn-green/"
+  status = 301
+[[redirects]]
+  from = "/copper-chimney-caps-add-an-elegant-look-to-your-home/"
+  to = "/copper-chimney-caps-info/"
+  status = 301
+[[redirects]]
+  from = "/how-to-keep-copper-looking-new/"
+  to = "/tips-for-cleaning-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/chimney-caps-101/"
+  to = "/copper-chimney-caps-info/"
+  status = 301
+[[redirects]]
+  from = "/5-reasons-to-buy-a-copper-louver/"
+  to = "/louvers-and-their-role-in-architecture/"
+  status = 301
+[[redirects]]
+  from = "/copper-chimney-caps-offer-long-lasting-beauty-to-your-roof/"
+  to = "/copper-chimney-caps-info/"
+  status = 301
+[[redirects]]
+  from = "/questions-to-ask-when-selecting-a-copper-awning-for-your-home/"
+  to = "/your-complete-guide-to-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/five-reasons-why-your-chimney-needs-a-crescent-city-copper-chimney-cap/"
+  to = "/copper-chimney-caps-info/"
+  status = 301
+[[redirects]]
+  from = "/replacing-fabric-awnings-with-a-copper-canopy/"
+  to = "/permanent-awnings/"
+  status = 301
+[[redirects]]
+  from = "/5-reasons-why-copper-is-the-1-choice-in-awning-material/"
+  to = "/your-complete-guide-to-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/cupolas-101/"
+  to = "/what-is-a-cupola-and-why-would-you-want-one/"
+  status = 301
+[[redirects]]
+  from = "/crescent-city-copper-on-new-york-homes/"
+  to = "/copper-awnings-in-brooklyn-ny/"
+  status = 301
+[[redirects]]
+  from = "/benefits-of-awnings-canopies-made-from-copper/"
+  to = "/your-complete-guide-to-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/design-your-own-custom-copper-awning/"
+  to = "/custom-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/the-homeowners-complete-guide-to-gutters-downspouts/"
+  to = "/copper-rain-gutters/"
+  status = 301
+[[redirects]]
+  from = "/5-things-everyone-should-do-when-designing-custom-copper-awnings-with-our-coppersmiths/"
+  to = "/custom-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/sweeping-copper-door-awning-keeps-out-the-weather/"
+  to = "/metal-door-awnings/"
+  status = 301
+[[redirects]]
+  from = "/copper-door-awnings-keep-rain-out-of-your-home/"
+  to = "/metal-door-awnings/"
+  status = 301
+[[redirects]]
+  from = "/commercial-restaurant-awnings-the-ultimate-upgrade/"
+  to = "/commercial-awnings/"
+  status = 301
+[[redirects]]
+  from = "/how-window-awnings-save-money-through-energy-conservation/"
+  to = "/window-awnings/"
+  status = 301
+[[redirects]]
+  from = "/use-awnings-to-customize-the-appearance-of-your-company-building/"
+  to = "/commercial-awnings/"
+  status = 301
+[[redirects]]
+  from = "/the-top-5-business-types-that-benefit-from-permanent-commercial-copper-awnings/"
+  to = "/commercial-awnings/"
+  status = 301
+[[redirects]]
+  from = "/ventilation-matters/"
+  to = "/copper-roof-vents/"
+  status = 301
+[[redirects]]
+  from = "/how-to-select-the-right-ventilation-to-protect-and-enhance-your-home/"
+  to = "/copper-roof-vents/"
+  status = 301
+[[redirects]]
+  from = "/how-to-choose-a-chimney-cap/"
+  to = "/copper-chimney-caps-info/"
+  status = 301
+[[redirects]]
+  from = "/dryer-vents-101/"
+  to = "/copper-dryer-vents/"
+  status = 301
+[[redirects]]
+  from = "/window-awnings-101/"
+  to = "/window-awnings/"
+  status = 301
+[[redirects]]
+  from = "/door-awnings-101/"
+  to = "/metal-door-awnings/"
+  status = 301
+[[redirects]]
+  from = "/3-reasons-you-dont-want-a-fabric-awning/"
+  to = "/permanent-awnings/"
+  status = 301
+[[redirects]]
+  from = "/beauty-and-durability-why-everyone-loves-copper-gutters/"
+  to = "/copper-rain-gutters/"
+  status = 301
+[[redirects]]
+  from = "/advice-for-picking-the-right-window-awnings/"
+  to = "/window-awnings/"
+  status = 301
+[[redirects]]
+  from = "/get-style-points-with-a-copper-louver/"
+  to = "/louvers-and-their-role-in-architecture/"
+  status = 301
+[[redirects]]
+  from = "/copper-kitchen-hoods-are-the-latest-rage/"
+  to = "/your-complete-guide-to-copper-in-the-kitchen/"
+  status = 301
+[[redirects]]
+  from = "/how-custom-copper-awnings-add-value-to-your-property/"
+  to = "/your-complete-guide-to-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/how-custom-copper-awnings-add-value-to-your-property-2/"
+  to = "/your-complete-guide-to-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/why-copper-is-a-green-building-product/"
+  to = "/copper-a-green-product/"
+  status = 301
+[[redirects]]
+  from = "/uses-for-custom-awnings/"
+  to = "/custom-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/potential-uses-for-awnings-around-the-home/"
+  to = "/custom-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/door-awnings-features-to-look-for-when-shopping-around/"
+  to = "/metal-door-awnings/"
+  status = 301
+[[redirects]]
+  from = "/enhance-your-homes-exterior-with-copper-gutters-and-downspouts/"
+  to = "/copper-rain-gutters/"
+  status = 301
+[[redirects]]
+  from = "/copper-chimney-caps-and-their-functions/"
+  to = "/copper-chimney-caps-info/"
+  status = 301
+[[redirects]]
+  from = "/3-ways-to-incorporate-the-copper-awning-trend-into-your-restaurant-design/"
+  to = "/commercial-awnings/"
+  status = 301
+[[redirects]]
+  from = "/how-to-find-the-perfect-copper-awning-for-your-home-or-business/"
+  to = "/your-complete-guide-to-copper-awnings/"
+  status = 301
+[[redirects]]
+  from = "/cafe-awnings/"
+  to = "/popular-cafe-awning-styles/"
+  status = 301
+[[redirects]]
+  from = "/money-saving-window-awnings/"
+  to = "/window-awnings/"
+  status = 301
+[[redirects]]
+  from = "/restaurant-awnings/"
+  to = "/commercial-awnings/"
+  status = 301
+
 # Old photo and PDF links keep working: the files stay on WordPress
 [[redirects]]
   from = "/wp-content/*"
