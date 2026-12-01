@@ -245,10 +245,10 @@ a.mn-item { padding: 14px 0; }
 .h-md + p { margin-top: 0; }
 
 /* ---------- Collection ---------- */
-.c-hero { position: relative; background: var(--ink); color: var(--white); overflow: hidden; }
+.c-hero { position: relative; background: var(--patina); color: var(--white); overflow: hidden; }
 .c-hero-img { position: absolute; right: 0; top: 0; width: 55%; height: 100%; object-fit: cover; }
 .c-hero-inner { position: relative; padding-top: 32px; padding-bottom: 64px; }
-.c-hero-text { max-width: 600px; background: var(--ink); padding: 0 40px 0 0; }
+.c-hero-text { max-width: 600px; background: var(--patina); padding: 0 40px 0 0; }
 .c-hero h1 { margin: 0 0 16px; font-weight: 700; font-size: 60px; line-height: 1; }
 .c-intro { font-size: 19px; margin-bottom: 24px; }
 .c-intro p { margin: 0 0 12px; }
@@ -465,6 +465,8 @@ html.lbx-open, html.lbx-open body { overflow: hidden; }
 .lbx-prev { left: 12px; top: 50%; transform: translateY(-50%); }
 .lbx-next { right: 12px; top: 50%; transform: translateY(-50%); }
 
+.prose { overflow-wrap: break-word; }
+
 /* ---------- Type refinement (Flambeaux pattern): serif display headings, regular weight, sentence case ---------- */
 h1, h2, .h-xl, .h-lg, .h-md, .h-sm, .hero h1, .catalog h2, .cat-name, .pc-name, .c-hero h1, .p-name, .pd-title, .prose h2, .prose h3 { font-family: var(--serif); font-weight: 400; letter-spacing: 0; text-transform: none; }
 .ftr-h, .kicker { font-family: var(--font); }
@@ -473,7 +475,7 @@ h1, h2, .h-xl, .h-lg, .h-md, .h-sm, .hero h1, .catalog h2, .cat-name, .pc-name, 
 .photo-card, .p-card { border-radius: 0; }
 .p-img { border-radius: 0; }
 .band-green { background: var(--ink); }
-.c-hero { border-bottom: 4px solid var(--link); }
+.c-hero { border-bottom: 4px solid var(--copper); }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1180px) {

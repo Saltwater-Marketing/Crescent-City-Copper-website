@@ -19,7 +19,7 @@ eleventyComputed:
 <div class="wrap g-head">
   <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <a href="/photo-gallery/">Gallery</a> / <span aria-current="page">{{ pg.title }}</span></nav>
   <h1 class="h-xl">{{ pg.heading or pg.title }}</h1>
-  {%- if g.intro %}<div class="prose g-intro">{{ g.intro | safe }}</div>{% endif %}
+  {%- if g.intro and (g.intro | striptags | trim | lower) != ((pg.heading or pg.title) | lower) %}<div class="prose g-intro">{{ g.intro | safe }}</div>{% endif %}
 </div>
 <section class="wrap sec-sm">
   {%- if g.photos.length %}
