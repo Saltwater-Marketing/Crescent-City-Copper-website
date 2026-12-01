@@ -14,80 +14,90 @@ preloadSrcset: "/assets/img/hero-home-900.webp 900w, /assets/img/hero-home-1400.
     <source media="(max-width: 720px)" srcset="/assets/img/hero-home-phone.webp" width="800" height="1000">
     <img src="/assets/img/hero-home-1400.webp" srcset="/assets/img/hero-home-900.webp 900w, /assets/img/hero-home-1400.webp 1400w, /assets/img/hero-home-2000.webp 2000w" sizes="100vw" alt="Two-story stucco and brick home with a copper bell-shaped awning over its arched front entry" width="2000" height="1336" fetchpriority="high">
   </picture>
-  <div class="wrap hero-copy">
-    <h1>Copper awnings and architectural copper, made in New Orleans</h1>
-    <p>Awnings, chimney caps, cupolas, leader heads, louvers and vents, cut and formed from natural copper sheet in our own shop.</p>
-    <a class="btn btn-primary btn-lg" href="#catalog">See the catalog</a>
-  </div>
+</section>
+
+<section class="intro wrap">
+  <p class="kicker">Welcome to Crescent City Copper</p>
+  <h1>Handmade copper awnings and architectural copper</h1>
+  <p class="intro-lead">We cut and form every awning, chimney cap, cupola and vent from natural copper sheet in our New Orleans shop, for homes and businesses across the country.</p>
+  <p>Not sure which style or size you need? <a href="{{ site.phoneHref }}">Call {{ site.phone }}</a> and we'll help you choose.</p>
+</section>
+
+<section class="wrap explore" aria-labelledby="explore-h">
+  <h2 id="explore-h" class="h-lg center">Explore our work</h2>
+  <p class="center explore-sub">Ready to order in standard sizes, or built from your measurements.</p>
+  <ul class="explore-grid">
+    <li><a class="ex-card" href="/product-category/copper-awnings/">
+      <img src="/assets/img/ex-awnings-800.webp" srcset="/assets/img/ex-awnings-500.webp 500w, /assets/img/ex-awnings-800.webp 800w" sizes="(max-width: 720px) 100vw, 33vw" alt="Copper awning with scroll brackets over a front door" width="800" height="1000" loading="lazy">
+      <span class="ex-name">Copper Awnings</span>
+      <span class="ex-text">Standing seam copper over doors and windows, with wrought iron brackets included.</span>
+      <span class="ex-link">Shop copper awnings</span>
+    </a></li>
+    <li><a class="ex-card" href="/product-category/copper-chimney-caps/">
+      <img src="/assets/img/ex-chimney-800.webp" srcset="/assets/img/ex-chimney-500.webp 500w, /assets/img/ex-chimney-800.webp 800w" sizes="(max-width: 720px) 100vw, 33vw" alt="Brick home with a copper chimney cap" width="800" height="1000" loading="lazy">
+      <span class="ex-name">Chimney Caps</span>
+      <span class="ex-text">Copper chimney caps and shrouds sized to your flue, built to outlast the roof around them.</span>
+      <span class="ex-link">Shop chimney caps</span>
+    </a></li>
+    <li><a class="ex-card" href="/custom-copper-awnings/">
+      <img src="/assets/img/ex-custom-800.webp" srcset="/assets/img/ex-custom-500.webp 500w, /assets/img/ex-custom-800.webp 800w" sizes="(max-width: 720px) 100vw, 33vw" alt="Copper awning over a teal front door on a cottage" width="800" height="1000" loading="lazy">
+      <span class="ex-name">Custom Work</span>
+      <span class="ex-text">Bring us a size, a shape or a drawing. We're sheet metal fabricators, so we can build it.</span>
+      <span class="ex-link">Start a custom piece</span>
+    </a></li>
+  </ul>
 </section>
 
 <section class="catalog" id="catalog" aria-labelledby="catalog-h">
-  <img class="catalog-bg" src="/assets/img/catalog-bg-storefront.webp" alt="" aria-hidden="true" loading="lazy" width="1334" height="780">
   <div class="wrap catalog-inner">
-    <h2 id="catalog-h">Shop the catalog</h2>
-    <p class="catalog-sub">Standard sizes ship from our New Orleans shop. Need a size or shape that isn't listed? We build custom pieces too.</p>
+    <h2 id="catalog-h">Shop by category</h2>
     <ul class="cat-grid">
       {%- for c in catalog.categories %}
       <li><a class="cat-card" href="{{ c.path }}">
         <span class="cat-img"><img src="/assets/img/cat-{{ c.slug }}.webp" alt="" loading="lazy"></span>
         <span class="cat-name">{{ c.short }}</span>
-        <span class="cat-link">Shop now →</span>
       </a></li>
       {%- if c.slug == 'copper-leader-heads-or-conductor-heads' %}
       <li><a class="cat-card" href="/copper-rain-gutters/">
         <span class="cat-img"><img src="/assets/img/cat-gutters.webp" alt="" loading="lazy" width="144" height="128"></span>
         <span class="cat-name">Gutters and Downspouts</span>
-        <span class="cat-link">Learn more →</span>
       </a></li>
       {%- endif %}
       {%- endfor %}
       <li><a class="cat-card cat-custom" href="/custom-copper-awnings/">
         <span class="cat-name">Need something custom?</span>
-        <span>We're sheet metal fabricators. Call and tell us what you need.</span>
+        <span>Call and tell us what you need.</span>
         <span class="cat-phone">{{ site.phone }}</span>
       </a></li>
     </ul>
   </div>
 </section>
 
-<section id="custom" class="band-white">
-  <div class="wrap split-7-5">
-    <div class="prose">
-      <h2 class="h-lg">Hand Made Custom Design</h2>
-      <p>Are you looking for that special accent piece to dress up your windows or doors on your home’s exterior? If you answered yes – then a metal copper window awning or canopy from Crescent City Copper just might be the perfect solution!</p>
-      <p>Crescent City Copper specializes in the traditional art of creating handmade metal awnings, gutters, cupolas, chimney caps and other accessories from durable, natural copper. Each copper awning we make combines the best of old world craftsmanship with modern building techniques to create a durable work of art that will look great on any style of exterior design from traditional to modern.</p>
-      <p class="callout">If you have any questions about what style, size or dimensions you need – please call us at <a href="{{ site.phoneHref }}"><strong>{{ site.phone }}</strong></a> and one of our staff members can answer your questions and help you choose.</p>
-      <p>We also offer a wide range of copper accessories for your home or business. This includes copper finials &amp; cupolas, plus copper gutters and leader heads. We also offer other accessories and because we are sheet metal fabricators, we can create custom orders if you can’t find exactly what you need.</p>
-      <p>Thank you for visiting our website. We invite you to shop online and compare our prices on copper awnings which we believe are the best you will find anywhere!</p>
+<section class="band-dark">
+  <div class="wrap split-5-7">
+    <img src="/assets/img/sweep-awning.webp" srcset="/assets/img/sweep-awning-600.webp 600w, /assets/img/sweep-awning.webp 1000w" sizes="(max-width: 900px) 100vw, 45vw" alt="Handmade sweep standing seam copper awning" width="1000" height="666" loading="lazy">
+    <div>
+      <p class="kicker kicker-light">Made in New Orleans</p>
+      <h2 class="h-lg">Old world craft, modern building methods</h2>
+      <div class="facts">
+        <div><h3>16 oz. natural copper</h3><p>Every awning is formed from 16 oz. copper sheet in our New Orleans shop.</p></div>
+        <div><h3>Brackets included</h3><p>Standard awnings ship with wrought iron brackets in the style you choose.</p></div>
+        <div><h3>Weathers to a patina</h3><p>Copper forms a patina that protects the metal underneath for decades.</p></div>
+        <div><h3>Custom sizes</h3><p>Can't find your size? We build to your measurements.</p></div>
+      </div>
+      <a class="btn btn-ghost-light" href="/why-choose-copper/">Why choose copper</a>
     </div>
-    <figure class="fig">
-      <img src="/assets/img/sweep-awning.webp" srcset="/assets/img/sweep-awning-600.webp 600w, /assets/img/sweep-awning.webp 1000w" sizes="(max-width: 900px) 100vw, 480px" alt="Handmade sweep standing seam copper awning" width="1000" height="666" loading="lazy">
-      <figcaption>Hand fabricated from 16 oz. copper in New Orleans.</figcaption>
-    </figure>
   </div>
 </section>
 
 <section class="wrap sec">
-  <div class="sec-head"><h2 class="h-lg">Our copper on homes and businesses</h2><a class="more-link" href="/photo-gallery/">See every photo gallery →</a></div>
-  <div class="grid-3">
-    <a class="photo-card" href="/product-photo-gallery/"><img src="/assets/img/sweep-awning-600.webp" alt="" loading="lazy" width="600" height="400"><span class="pc-cap"><span class="pc-name">Fine Products</span><span class="pc-more">View gallery →</span></span></a>
-    <a class="photo-card" href="/home-gallery/"><img src="/assets/img/gallery-home.webp" alt="" loading="lazy" width="800" height="535"><span class="pc-cap"><span class="pc-name">Home Gallery</span><span class="pc-more">View gallery →</span></span></a>
-    <a class="photo-card" href="/commercial-custom-gallery/"><img class="top" src="/assets/img/gallery-commercial.webp" alt="" loading="lazy" width="538" height="636"><span class="pc-cap"><span class="pc-name">Commercial &amp; Custom</span><span class="pc-more">View gallery →</span></span></a>
-  </div>
-</section>
-
-<section class="band-green">
-  <div class="wrap grid-2">
-    <div>
-      <h2 class="h-md">Why Choose Copper</h2>
-      <p>Copper forms a patina that protects the metal underneath, so it lasts for decades with little maintenance.</p>
-      <a class="btn btn-ghost-light" href="/why-choose-copper/">Read more</a>
-    </div>
-    <div>
-      <h2 class="h-md">Green Products</h2>
-      <p>Copper is fully recyclable and can be reused without losing its integrity. Recycling it takes only 15% of the energy needed to produce new copper.</p>
-      <a class="btn btn-ghost-light" href="/copper-a-green-product/">Read more</a>
-    </div>
+  <div class="sec-head"><h2 class="h-lg">On homes we've finished</h2><a class="more-link" href="/photo-gallery/">See the full gallery</a></div>
+  <div class="proj-grid">
+    <a class="proj proj-big" href="/home-gallery/"><img src="/assets/img/pj-patio-1000.webp" srcset="/assets/img/pj-patio-600.webp 600w, /assets/img/pj-patio-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 50vw" alt="Brick home with copper awnings over a covered patio" width="1000" height="667" loading="lazy"></a>
+    <a class="proj" href="/home-gallery/"><img src="/assets/img/pj-red-door-600.webp" alt="Copper bell awning over a red front door" width="600" height="400" loading="lazy"></a>
+    <a class="proj" href="/home-gallery/"><img src="/assets/img/pj-brick-home-600.webp" alt="Copper awnings across the side of a brick home" width="600" height="400" loading="lazy"></a>
+    <a class="proj" href="/home-gallery/"><img src="/assets/img/pj-pool-600.webp" alt="Backyard with pool and copper awning over the patio" width="600" height="400" loading="lazy"></a>
+    <a class="proj" href="/commercial-custom-gallery/"><img class="top" src="/assets/img/gallery-commercial.webp" alt="Curved copper awning over a storefront" width="538" height="636" loading="lazy"></a>
   </div>
 </section>
 

@@ -6,7 +6,6 @@
     btn.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Close' : 'Menu';
     });
   }
   const items = [...document.querySelectorAll('.mm-item.has-panel')];
