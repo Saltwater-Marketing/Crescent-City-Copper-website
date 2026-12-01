@@ -28,7 +28,7 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 - info@ forwards to ejuneau@nocoxmail.com (works). The info@ mailbox itself is full (1 GB, nothing stored since
   April 2023): client's call whether to raise or clear it. Emile email routing dropped (not requested). No backup
   request needed (host backs up daily).
-- Asked the host: Cloudflare access for Andre' (or a fast turnaround on the launch DNS change), SPF for the new
+- To ask the host (email drafted): Cloudflare access for Andre' (or a fast turnaround on the launch DNS change), SPF for the new
   server, Netlify records set to "DNS only".
 
 ### Launch, once the host confirms
