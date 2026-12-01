@@ -160,9 +160,12 @@ a.mn-item { padding: 14px 0; }
 .crumbs-light, .crumbs-light a { color: var(--white); }
 
 /* ---------- Home ---------- */
-.hero { background: var(--patina); }
+.hero { background: var(--copper-dark); }
 .hero-photo img { width: 100%; height: clamp(360px, 60vh, 660px); object-fit: cover; object-position: 45% 12%; display: block; }
-.hero-band { background: var(--patina); color: var(--white); border-top: 4px solid var(--copper); text-align: center; }
+.hero-band { background: var(--copper-dark); color: var(--white); border-top: 4px solid var(--amber); text-align: center; }
+/* Copper band (Andre', 2026-12-01): the button turns white so it stands out on copper */
+.hero-band .btn-primary { background: var(--white); color: #6E330F; border-color: var(--white); }
+.hero-band .btn-primary:hover { background: var(--soft); color: #6E330F; border-color: var(--soft); }
 .hero-band .wrap { padding-top: 26px; padding-bottom: 30px; display: flex; align-items: center; justify-content: center; gap: 16px 40px; flex-wrap: wrap; }
 .hero h1 { margin: 0; font-size: clamp(24px, 2.5vw, 36px); line-height: 1.15; color: var(--white); text-align: left; }
 .hero h1 .l1, .hero h1 .l2 { display: block; }
