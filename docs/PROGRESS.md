@@ -29,8 +29,10 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 5. info@ forwarder → emile@joiroofing.com (if Andre' can't do it in cPanel).
 6. Someone on call for the launch hour in case of rollback.
 
+**Launch set for Tuesday, December 1, 2026** (Andre', Monday night). Host ticket sent with that date.
+
 ### Still open on our side
-- Launch date. WooCommerce order email recipients → Emile (Andre', wp-admin). PayPal IPN/Auto Return email to client.
+- WooCommerce order email recipients → Emile (Andre', wp-admin). PayPal IPN/Auto Return email to client.
 - Launch day: Netlify domains + env (`WC_URL`/`SHOP_URL` → `shop.`, `SITE_LIVE=true`), rebuild via build hook,
   test order + refund (Andre's yes), Search Console sitemap.
 
