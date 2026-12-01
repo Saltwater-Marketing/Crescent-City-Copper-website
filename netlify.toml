@@ -74,6 +74,35 @@
   to = "https://shop.crescentcitycopper.com/?wc-api=:api"
   status = 200
   force = true
+# Old WordPress/Yoast sitemap addresses (Search Console may still have them) -> the new sitemap
+[[redirects]]
+  from = "/sitemap_index.xml"
+  to = "/sitemap.xml"
+  status = 301
+[[redirects]]
+  from = "/wp-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+[[redirects]]
+  from = "/post-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+[[redirects]]
+  from = "/page-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+[[redirects]]
+  from = "/product-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+[[redirects]]
+  from = "/product_cat-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
+[[redirects]]
+  from = "/category-sitemap.xml"
+  to = "/sitemap.xml"
+  status = 301
 # ---------- SEO cleanup (approved 2026-12-01, docs/seo/CONTENT-CLEANUP.csv): retired pages and posts ----------
 [[redirects]]
   from = "/guide-to-winter-style-in-a-snow-free-area/"
