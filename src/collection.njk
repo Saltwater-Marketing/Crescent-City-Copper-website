@@ -8,6 +8,8 @@ permalink: "{{ c.path }}"
 layout: base.njk
 scripts: ["/assets/js/collection.js"]
 eleventyComputed:
+  seoTitle: "{{ wp.catSeo[c.slug].seoTitle }}"
+  seoDescription: "{{ wp.catSeo[c.slug].seoDescription }}"
   title: "{{ c.name }}{% if c.fromText %} from {{ c.fromText }}{% endif %}"
   description: "{{ (c.description | plain | truncate(150)) if c.description else (c.name + ': ' + c.products.length + ' products fabricated in-house in New Orleans.') }}"
   ogImage: "{{ c.image.src if c.image else '' }}"

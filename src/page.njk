@@ -7,6 +7,8 @@ pagination:
 permalink: "{{ pg.path }}"
 layout: base.njk
 eleventyComputed:
+  seoTitle: "{{ pg.seoTitle }}"
+  seoDescription: "{{ pg.seoDescription }}"
   title: "{{ pg.heading if (pg.heading and pg.heading | length < 58) else pg.title }}"
   description: "{{ (pg.excerpt or (pg.html | plain)) | truncate(155) }}"
   ogImage: "{{ pg.shareImage or '' }}"

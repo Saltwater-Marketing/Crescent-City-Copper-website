@@ -8,6 +8,8 @@ permalink: "{{ po.path }}"
 layout: base.njk
 ogType: article
 eleventyComputed:
+  seoTitle: "{{ po.seoTitle }}"
+  seoDescription: "{{ po.seoDescription }}"
   title: "{{ po.title }}"
   description: "{{ (po.excerpt or (po.html | plain)) | truncate(155) }}"
   ogImage: "{{ po.shareImage or '' }}"

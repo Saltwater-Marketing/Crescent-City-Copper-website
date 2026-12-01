@@ -1,13 +1,14 @@
 ---
 layout: base.njk
+eleventyComputed:
+  seoTitle: "{{ wp.home.seoTitle if wp.home else '' }}"
+  seoDescription: "{{ wp.home.seoDescription if wp.home else '' }}"
 permalink: /
 title: "Handmade Copper Awnings, Fabricated in New Orleans"
 description: "Copper awnings for windows and doors, chimney caps, cupolas, leader heads, louvers and vents, fabricated in-house in New Orleans from natural copper sheet. Call 1-877-251-5327."
 preload: /assets/img/hero-awning-1200.webp
 preloadSrcset: "/assets/img/hero-awning-800.webp 800w, /assets/img/hero-awning-1200.webp 1200w"
 ---
-{%- set fp = null -%}
-{%- for p in wp.posts %}{% if not fp %}{% for c in p.categories %}{% if c.slug == 'featured-project' or c.name == 'Featured Project' %}{% set fp = p %}{% endif %}{% endfor %}{% endif %}{% endfor -%}
 
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero-copy">
@@ -62,33 +63,33 @@ preloadSrcset: "/assets/img/hero-awning-800.webp 800w, /assets/img/hero-awning-1
   </div>
 </section>
 
-<section class="wrap explore" aria-labelledby="explore-h">
-  <h2 id="explore-h" class="h-lg center">Explore our work</h2>
+<div class="explore-wrap"><section class="wrap explore" aria-labelledby="explore-h">
+  <h2 id="explore-h" class="h-lg center">Awnings for every building</h2>
   <p class="center explore-sub">Ready to order in standard sizes, or built from your measurements.</p>
   <ul class="explore-grid">
-    <li><a class="ex-card" href="/product-category/copper-awnings/">
-      <img src="/assets/img/ex-awnings-800.webp" srcset="/assets/img/ex-awnings-500.webp 500w, /assets/img/ex-awnings-800.webp 800w" sizes="(max-width: 720px) 100vw, 33vw" alt="Copper awning with scroll brackets over a front door" width="800" height="1000" loading="lazy">
-      <span class="ex-name">Copper Awnings</span>
-      <span class="ex-text">Standing seam copper over doors and windows, with wrought iron brackets included.</span>
-      <span class="ex-link">Shop copper awnings</span>
+    <li><a class="ex-card" href="/residential-awnings/">
+      <img src="/assets/img/ex-residential-800.webp" srcset="/assets/img/ex-residential-500.webp 500w, /assets/img/ex-residential-800.webp 800w" sizes="(max-width: 720px) 100vw, 33vw" alt="Copper canopy awning over a teal front door on a New Orleans cottage" width="800" height="1000" loading="lazy">
+      <span class="ex-name">Residential</span>
+      <span class="ex-text">Standing seam copper over front doors, windows and porches, with wrought iron brackets included.</span>
+      <span class="ex-link">Residential awnings</span>
     </a></li>
-    <li><a class="ex-card" href="/product-category/copper-chimney-caps/">
-      <img src="/assets/img/ex-chimney-800.webp" srcset="/assets/img/ex-chimney-500.webp 500w, /assets/img/ex-chimney-800.webp 800w" sizes="(max-width: 720px) 100vw, 33vw" alt="Brick home with a copper chimney cap" width="800" height="1000" loading="lazy">
-      <span class="ex-name">Chimney Caps</span>
-      <span class="ex-text">Copper chimney caps and shrouds sized to your flue, built to outlast the roof around them.</span>
-      <span class="ex-link">Shop chimney caps</span>
+    <li><a class="ex-card" href="/commercial-awnings/">
+      <img src="/assets/img/ex-commercial-800.webp" srcset="/assets/img/ex-commercial-500.webp 500w, /assets/img/ex-commercial-800.webp 800w" sizes="(max-width: 720px) 100vw, 33vw" alt="Arched copper awnings over the doors of a commercial building" width="800" height="1000" loading="lazy">
+      <span class="ex-name">Commercial</span>
+      <span class="ex-text">Storefronts, restaurants and offices: matched awnings across a whole facade, built to last.</span>
+      <span class="ex-link">Commercial awnings</span>
     </a></li>
     <li><a class="ex-card" href="/custom-copper-awnings/">
-      <img src="/assets/img/ex-custom-800.webp" srcset="/assets/img/ex-custom-500.webp 500w, /assets/img/ex-custom-800.webp 800w" sizes="(max-width: 720px) 100vw, 33vw" alt="Copper awning over a teal front door on a cottage" width="800" height="1000" loading="lazy">
-      <span class="ex-name">Custom Work</span>
+      <img src="/assets/img/ex-custom-800.webp" srcset="/assets/img/ex-custom-500.webp 500w, /assets/img/ex-custom-800.webp 800w" sizes="(max-width: 720px) 100vw, 33vw" alt="Custom copper awnings across the brick front of the Iron Horse boutique" width="800" height="1000" loading="lazy">
+      <span class="ex-name">Custom</span>
       <span class="ex-text">Bring us a size, a shape or a drawing. We're sheet metal fabricators, so we can build it.</span>
       <span class="ex-link">Start a custom piece</span>
     </a></li>
   </ul>
-</section>
+</section></div>
 
 <section class="wrap sec">
-  <div class="sec-head"><h2 class="h-lg">On homes we've finished</h2><a class="more-link" href="/photo-gallery/">See the full gallery</a></div>
+  <div class="sec-head"><h2 class="h-lg">On homes and storefronts we've finished</h2><a class="more-link" href="/photo-gallery/">See the full gallery</a></div>
   <div class="proj-grid">
     <a class="proj proj-big" href="/home-gallery/"><img src="/assets/img/pj-patio-1000.webp" srcset="/assets/img/pj-patio-600.webp 600w, /assets/img/pj-patio-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 50vw" alt="Brick home with copper awnings over a covered patio" width="1000" height="667" loading="lazy"></a>
     <a class="proj" href="/home-gallery/"><img src="/assets/img/pj-red-door-600.webp" alt="Copper bell awning over a red front door" width="600" height="400" loading="lazy"></a>
@@ -97,17 +98,3 @@ preloadSrcset: "/assets/img/hero-awning-800.webp 800w, /assets/img/hero-awning-1
     <a class="proj" href="/commercial-custom-gallery/"><img src="/assets/img/pj-commercial-600.webp" alt="Copper arched awnings over the doors of a commercial building" width="600" height="400" loading="lazy"></a>
   </div>
 </section>
-
-{%- if fp %}
-<section class="wrap sec">
-  <div class="grid-2 align-center">
-    {% if fp.image %}<img class="rounded cover-43" src="{{ fp.image.src | img(900) }}" alt="{{ fp.image.alt or fp.title }}" loading="lazy">{% endif %}
-    <div>
-      <p class="kicker">Featured Project</p>
-      <h2 class="h-md">{{ fp.title }}</h2>
-      <p>{{ fp.excerpt | truncate(200) }}</p>
-      <a class="btn btn-primary" href="{{ fp.path }}">Read more about the project</a>
-    </div>
-  </div>
-</section>
-{%- endif %}

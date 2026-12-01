@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ title | titleTag }}</title>
-<meta name="description" content="{{ description | plain | truncate(160) }}">
+<title>{{ seoTitle if seoTitle else (title | titleTag) }}</title>
+<meta name="description" content="{{ seoDescription if seoDescription else (description | plain | truncate(160)) }}">
 <link rel="canonical" href="{{ env.siteUrl }}{{ page.url }}">
 <meta property="og:type" content="{{ ogType or 'website' }}">
 <meta property="og:site_name" content="{{ site.name }}">
-<meta property="og:title" content="{{ title | titleTag }}">
-<meta property="og:description" content="{{ description | plain | truncate(200) }}">
+<meta property="og:title" content="{{ seoTitle if seoTitle else (title | titleTag) }}">
+<meta property="og:description" content="{{ seoDescription if seoDescription else (description | plain | truncate(200)) }}">
 <meta property="og:url" content="{{ env.siteUrl }}{{ page.url }}">
 <meta property="og:image" content="{{ ogImage or (env.siteUrl + '/assets/img/hero-home-1400.webp') }}">
 <meta name="twitter:card" content="summary_large_image">

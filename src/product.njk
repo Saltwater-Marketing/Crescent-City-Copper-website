@@ -9,6 +9,8 @@ layout: base.njk
 bodyClass: has-mbar
 scripts: ["/assets/js/configurator.js"]
 eleventyComputed:
+  seoTitle: "{{ wp.productSeo[p.path].seoTitle }}"
+  seoDescription: "{{ wp.productSeo[p.path].seoDescription }}"
   title: "{{ p.name }}{% if p.category and not ('Copper' in p.name) %}: Copper {{ p.category.short | replace('Copper ', '') }}{% endif %}"
   description: "{{ p.name }}, {{ p.fromText }}. {% if p.features.length %}{{ p.features[0] | plain }} {% endif %}Fabricated in-house in New Orleans. Questions? Call 1-877-251-5327."
   ogImage: "{{ p.images[0].src if p.images.length else '' }}"

@@ -16,8 +16,18 @@ Newest entry first. Updated at the end of every session (see Guardrails in CLAUD
 - Photo #6 (white stucco house) retouched (copper runoff stains removed); no longer the banner.
 - CCC uses PayPal Standard only: no domain allow-list. Client email drafted to check IPN / Auto Return settings.
 
+### Later the same day
+- **SEO:** Search Console (via Windsor.ai) pulled. October 2026 was a one-off spike (14,411 clicks vs ~550 a month), so
+  pages are judged on Oct 2025–Sep 2026 only (`docs/seo/gsc-baseline-2025-10_2026-09.tsv`). Recommendations per page in
+  `docs/seo/CONTENT-CLEANUP.csv`: 14 remove (301), 47 merge (301), 11 improve, the rest keep. Pages to remove or merge
+  earned 56 of 5,065 clicks. Nothing removed yet: Andre' reviews first.
+- **Found and fixed:** the build was writing its own titles/descriptions. It now uses the Yoast title and description from
+  WordPress for every page, post, category and product (Andre's hand-set home and category meta unchanged).
+- Design: patina green + copper + ivory palette (was tan/black); home cards are Residential / Commercial / Custom; the
+  brick house with the chimney cap is off the home page.
+
 ### What's next
-1. Andre' reviews the home page. Then Flambeaux treatment for collection and product pages.
+1. Andre' reviews the home page and the cleanup list. Then Flambeaux treatment for collection and product pages.
 2. Netlify auto-deploy fix (relink or build hook).
 3. Live guest add-to-cart test (needs Andre's yes). Launch-day host ticket and date.
 4. **SEO before launch** (Andre'): titles/meta, blog trim (many thin posts; no Search Console access yet, so
